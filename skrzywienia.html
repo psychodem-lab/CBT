@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dziennik myśli – zniekształcenia poznawcze</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+:root{--bg:#eaf0f1;--sf:#fff;--sf2:#f2f6f6;--ink:#12262c;--mu:#5a6e73;--ln:#d9e2e4;--ac:#1d6b73;--ac2:#d4ebec;--on:#fff;--lil:#e9e5f6;--lilink:#4b3f86;--ok:#2c7a52;--sh:0 1px 2px rgba(18,38,44,.05),0 14px 34px -12px rgba(18,38,44,.16);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a1e;--sf:#16262b;--sf2:#1c3036;--ink:#e6f0f1;--mu:#93aaae;--ln:#27424a;--ac:#6cc4cb;--ac2:#1d4349;--on:#0b1a1d;--lil:#2b2750;--lilink:#c3b8f5;--ok:#79d3a0;--sh:0 14px 34px -12px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a1e;--sf:#16262b;--sf2:#1c3036;--ink:#e6f0f1;--mu:#93aaae;--ln:#27424a;--ac:#6cc4cb;--ac2:#1d4349;--on:#0b1a1d;--lil:#2b2750;--lilink:#c3b8f5;--ok:#79d3a0;--sh:0 14px 34px -12px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:700px;margin:0 auto;padding:26px 18px 120px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.015em;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,7vw,2.7rem)}h2{font-size:1.6rem}h3{font-size:1.15rem}
+.lead{color:var(--mu);margin:.6rem 0 0;max-width:52ch}
+.card{background:var(--sf);border-radius:24px;box-shadow:var(--sh);padding:22px;margin-top:18px}
+.prog{display:flex;gap:6px;margin-top:22px}.prog i{flex:1;height:5px;border-radius:9px;background:var(--ln)}.prog i.d{background:var(--ac)}
+.stp{color:var(--mu);font-size:.9rem;margin-top:8px}
+label.lb{display:flex;justify-content:space-between;align-items:baseline;font-weight:500;margin:20px 0 8px}
+label.lb b{color:var(--ac);font-variant-numeric:tabular-nums}
+.card>label.lb:first-child{margin-top:0}
+textarea{width:100%;min-height:112px;resize:vertical;padding:14px 16px;border:1.5px solid var(--ln);border-radius:14px;background:var(--sf2);color:var(--ink);font:inherit}
+textarea::placeholder{color:var(--mu);opacity:.8}
+textarea:focus{outline:none;border-color:var(--ac);background:var(--sf)}
+input[type=range]{width:100%;accent-color:var(--ac);height:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ln);background:var(--sf2);color:var(--ink);padding:8px 15px;border-radius:99px;font:inherit;font-size:.93rem;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.list{display:grid;gap:8px;margin-top:6px}
+.row{display:grid;grid-template-columns:44px 1fr 26px;gap:12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border:1.5px solid var(--ln);border-radius:16px;background:var(--sf2);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.row .ic{font-size:1.5rem;width:44px;height:44px;border-radius:12px;background:var(--sf);display:grid;place-items:center}
+.row strong{display:block;font-weight:600}.row span{color:var(--mu);font-size:.88rem;line-height:1.4;display:block}
+.row .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;font-size:.8rem;color:var(--on)}
+.row.on{border-color:var(--ac);background:var(--ac2)}.row.on .ck{background:var(--ac);border-color:var(--ac)}
+.q{background:var(--lil);color:var(--lilink);border-radius:16px;padding:14px 16px;margin-top:12px;font-size:.95rem;font-style:italic}
+.dn{border-top:1px solid var(--ln);padding-top:16px;margin-top:16px}.dn:first-of-type{border:0;padding:0;margin-top:0}
+.quote{font-family:Newsreader,Georgia,serif;font-size:1.25rem;line-height:1.35;border-left:4px solid var(--ac);padding:2px 0 2px 16px;margin:0 0 6px}
+.acts{display:flex;gap:10px;margin-top:22px}
+.btn{border:0;border-radius:99px;padding:13px 24px;font:inherit;font-weight:600;cursor:pointer;background:var(--ac);color:var(--on)}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--ln)}.btn.f{flex:1}
+.btn.x{background:transparent;color:var(--mu);padding:6px 10px;font-weight:500;font-size:.88rem}
+details{border-top:1px solid var(--ln);padding:14px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";margin-left:auto;color:var(--mu)}details[open] summary::after{content:"－"}
+.sm{color:var(--mu);font-size:.9rem}
+.st{display:grid;grid-template-columns:130px 1fr 24px;gap:10px;align-items:center;font-size:.9rem;margin-top:8px}.st i{display:block;height:8px;border-radius:9px;background:var(--ac)}
+.hi{margin-top:18px}.hi .meta{display:flex;justify-content:space-between;color:var(--mu);font-size:.85rem}
+.dl{color:var(--ok);font-weight:600}
+.empty{text-align:center;padding:36px 10px;color:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--ln)}
+nav button{flex:1;max-width:210px;border:0;background:transparent;color:var(--mu);font:inherit;font-size:.88rem;font-weight:500;padding:8px 6px;border-radius:14px;cursor:pointer;display:grid;gap:2px;justify-items:center}
+nav button span{font-size:1.25rem;line-height:1}nav button.on{background:var(--ac2);color:var(--ac)}
+#t{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:.92rem;opacity:0;pointer-events:none;transition:.25s}
+#t.s{opacity:1;transform:translate(-50%,0)}
+.foot{color:var(--mu);font-size:.8rem;margin-top:26px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:420px){.st{grid-template-columns:96px 1fr 20px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="t" role="status"></div>
+<script>
+const D=[
+["filtr","🕶️","Filtr umysłowy","Zauważam tylko to, co negatywne, a pozytywy przepuszczam jak sito.","Czy zauważam tylko to, co negatywne? Czy „zapominam” o jakichkolwiek pozytywnych stronach? Czy noszę „czarne okulary”? Czy mogę być bardziej realistyczny?"],
+["osad","⚖️","Osądzanie","Wydaję sądy o sobie, innych i świecie zamiast opisywać fakty.","Co faktycznie się wydarzyło i jakie mam na to dowody? To interpretacja, nie zawsze trafna ani pomocna. Czy są inne perspektywy?"],
+["mysli","💭","Czytanie w myślach","Zakładam, że wiem, co myślą inni – zwykle o mnie.","Czy zakładam, że wiem, co myślą inni? Jakie mam na to dowody? To moje myśli, nie ich. Czy można spojrzeć na to bardziej zrównoważenie?"],
+["emocje","🎭","Kierowanie się emocjami","„Czuję się przygnębiony, więc jest beznadziejnie.”","Czuję się nie najlepiej, ale to nie znaczy, że wszystko jest złe. Moje emocje są reakcją na to, o czym myślę – a myśli pojawiają się automatycznie."],
+["fusy","🔮","Wróżenie z fusów","Jestem pewien, co wydarzy się w przyszłości.","Czy zakładam, że potrafię przewidzieć przyszłość? Jak bardzo prawdopodobne jest to, co przewiduję?"],
+["igla","🧵","Z igły widły","Przejaskrawiam ryzyko, a szanse na sukces umniejszam.","Czy przejaskrawiam prawdopodobieństwo ryzyka? Czy pomijam pozytywne strony? Jak ktoś inny mógłby zobaczyć moją sytuację? Jaki jest szerszy kontekst?"],
+["dol","📉","Porównywanie w dół","Widzę tylko zalety innych i zawsze wypadam przy nich gorzej.","Czy porównuję się tak, aby wypaść niekorzystnie? Czy można spojrzeć na to bardziej zrównoważenie?"],
+["katastrofa","🌪️","Myślenie katastroficzne","Jestem przekonany, że sprawdzi się najgorszy scenariusz.","Myślenie, że najgorszy scenariusz na pewno się sprawdzi, nie jest teraz pomocne. Co jest najbardziej prawdopodobne?"],
+["krytyk","👎","Krytykowanie","Obwiniam siebie nawet za to, na co nie miałem wpływu.","To znów wewnętrzny krytyk! Czy większość osób, które mnie znają, powiedziałaby coś takiego? Czy naprawdę jestem w 100% odpowiedzialny za to, co się stało?"],
+["czarno","◐","Myślenie czarno-białe","Wszystko jest albo dobre, albo złe – bez odcieni szarości.","Nie istnieją rzeczy ani osoby wyłącznie czarne lub białe. A co z odcieniami szarości? Czy poza skrajnościami istnieje spektrum?"],
+["musze","📌","„Muszę” i „powinienem”","Stawiam sobie nieosiągalne wymagania, np. „Muszę zawsze dawać sobie radę”.","Czy stawiam sobie nieosiągalne wymagania? Co byłoby bardziej realistyczne i osiągalne?"],
+["wspom","🕰️","Wspomnienia","Dzisiejsza sytuacja przypomina przeszłość i wydaje się groźna tu i teraz.","To tylko wspomnienie tego, co wydarzyło się wtedy, nie teraz. Nawet jeśli czuję się przez nie źle, ta sytuacja nie ma naprawdę miejsca w tej chwili."]
+].map(a=>({id:a[0],e:a[1],n:a[2],d:a[3],q:a[4]}));
+const EM=["Lęk","Smutek","Złość","Wstyd","Poczucie winy","Bezradność","Napięcie","Zazdrość","Przygnębienie"];
+const ST=[["Sytuacja","Opisz, co się wydarzyło – same fakty: gdzie, kiedy, z kim."],["Emocje i myśl","Co czujesz i jaka myśl przeszła Ci przez głowę?"],["Rozpoznaj schematy","Zaznacz zniekształcenia, które pasują do tej myśli. Możesz wybrać kilka."],["Zweryfikuj","Potraktuj myśl jak hipotezę, a nie fakt."],["Alternatywa","Sformułuj bardziej realistyczną myśl i sprawdź, co się zmieniło."]];
+const K="dziennik-mysli-v1";
+const bl=()=>({sit:"",em:[],i1:50,th:"",b1:70,ds:[],pro:"",con:"",alt:"",i2:50,b2:50,act:""});
+let S=[];try{S=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+const P=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let tab="new",step=0,f=bl(),cd=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=m=>{const t=$("#t");t.textContent=m;t.classList.add("s");clearTimeout(T.h);T.h=setTimeout(()=>t.classList.remove("s"),2200)};
+const ta=(k,ph,h)=>`<textarea data-k="${k}" placeholder="${ph}" ${h?`style="min-height:${h}px"`:""}>${esc(f[k])}</textarea>`;
+const sl=(k,l)=>`<label class="lb">${l}<b id="o-${k}">${f[k]}%</b></label><input type="range" min="0" max="100" step="5" data-k="${k}" value="${f[k]}" aria-label="${l}">`;
+const chips=(arr,sel,a)=>`<div class="chips">${arr.map(x=>`<button class="chip ${sel.includes(x)?"on":""}" data-a="${a}" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+const dn=id=>D.find(x=>x.id==id);
+function wiz(){
+let h=`<div class="card">`;
+if(step==0)h+=`<label class="lb">Co się wydarzyło?</label>${ta("sit","Np. Wysłałem wiadomość do koleżanki i nie odpisała przez cały wieczór.",140)}`;
+if(step==1)h+=`<label class="lb">Co czujesz?</label>${chips(EM,f.em,"em")}${sl("i1","Jak silne są te emocje?")}<label class="lb">Jaka myśl pojawiła się w głowie?</label>${ta("th","Np. Na pewno zrobiłem coś nie tak i ona nie chce ze mną rozmawiać.")}${sl("b1","Jak bardzo w nią wierzysz?")}`;
+if(step==2)h+=`<p class="quote">${esc(f.th)}</p><div class="list">${D.map(x=>`<button class="row ${f.ds.includes(x.id)?"on":""}" data-a="ds" data-v="${x.id}"><span class="ic">${x.e}</span><div><strong>${x.n}</strong><span>${x.d}</span></div><span class="ck">${f.ds.includes(x.id)?"✓":""}</span></button>`).join("")}</div>`;
+if(step==3){h+=`<p class="quote">${esc(f.th)}</p>`;
+h+=f.ds.length?f.ds.map(id=>{const x=dn(id);return`<div class="dn"><h3>${x.e} ${x.n}</h3><div class="q">${x.q}</div></div>`}).join(""):`<p class="sm">Nie zaznaczono żadnego schematu – możesz wrócić i wybrać, albo przejść do dowodów.</p>`;
+h+=`<label class="lb">Co przemawia za tą myślą? (fakty)</label>${ta("pro","Tylko to, co da się sprawdzić…")}<label class="lb">Co jej przeczy albo jak jeszcze można to wyjaśnić?</label>${ta("con","Inne przyczyny, wcześniejsze doświadczenia, perspektywa przyjaciela…")}`}
+if(step==4)h+=`<p class="quote">${esc(f.th)}</p><label class="lb">Bardziej realistyczna myśl</label>${ta("alt","Np. Nie wiem, dlaczego nie odpisała. Może jest zajęta – sprawdzę to, zamiast zgadywać.")}${sl("b2","Jak bardzo wierzysz teraz w pierwotną myśl?")}${sl("i2","Jak silne są teraz emocje?")}<label class="lb">Mały krok na przyszłość (opcjonalnie)</label>${ta("act","Co mogę zrobić lub sprawdzić?",80)}`;
+h+=`<div class="acts">${step?`<button class="btn g" data-a="back">Wstecz</button>`:""}<button class="btn f" data-a="${step==4?"save":"next"}">${step==4?"Zapisz w dzienniku":"Dalej"}</button></div></div>`;
+return h}
+function vNew(){return`<header><h1>Dziennik myśli</h1><p class="lead">Zatrzymaj się przy trudnej myśli, nazwij schemat i poszukaj bardziej realistycznej perspektywy.</p></header><div class="prog">${ST.map((_,i)=>`<i class="${i<=step?"d":""}"></i>`).join("")}</div><div class="stp">Krok ${step+1} z 5 · ${ST[step][0]}</div><h2 style="margin-top:14px">${ST[step][0]}</h2><p class="lead">${ST[step][1]}</p>${wiz()}`}
+function vLib(){return`<header><h1>Zniekształcenia</h1><p class="lead">Pierwszy krok to nazwać schemat. Pytania na fioletowo pomagają znaleźć alternatywną myśl.</p></header><div class="card">${D.map(x=>`<details><summary><span style="font-size:1.4rem">${x.e}</span>${x.n}</summary><p class="sm" style="margin:10px 0 0">${x.d}</p><div class="q">${x.q}</div></details>`).join("")}</div>`}
+function vHist(){
+const c={};S.forEach(e=>e.ds.forEach(d=>c[d]=(c[d]||0)+1));
+const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top.length?top[0][1]:1;
+let h=`<header><h1>Historia</h1><p class="lead">Zapisy są przechowywane tylko w tej przeglądarce.</p></header>`;
+if(!S.length)return h+`<div class="card empty">Nie ma jeszcze zapisów.<div class="acts" style="justify-content:center"><button class="btn" data-a="tab" data-v="new">Zrób pierwszy zapis</button></div></div>`;
+if(top.length)h+=`<div class="card"><h3>Twoje najczęstsze schematy</h3>${top.map(([id,n])=>`<div class="st"><span>${dn(id).n}</span><i style="width:${Math.max(8,n/mx*100)}%"></i><b>${n}</b></div>`).join("")}</div>`;
+return h+S.map(e=>{const dl=e.i1-e.i2;return`<div class="card hi"><div class="meta"><span>${new Date(e.id).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"})}</span><span>${esc(e.em.join(", "))}</span></div><p class="quote" style="margin-top:10px">${esc(e.th)}</p><div class="chips" style="margin:10px 0">${e.ds.map(d=>`<span class="chip on" style="cursor:default">${dn(d).n}</span>`).join("")}</div><p class="sm" style="margin:0">Emocje: ${e.i1}% → <span class="${dl>0?"dl":""}">${e.i2}%</span> · Wiara w myśl: ${e.b1}% → ${e.b2}%</p><details style="margin-top:12px"><summary>Szczegóły</summary><p class="sm"><b>Sytuacja:</b> ${esc(e.sit)}</p>${e.pro?`<p class="sm"><b>Za:</b> ${esc(e.pro)}</p>`:""}${e.con?`<p class="sm"><b>Przeciw:</b> ${esc(e.con)}</p>`:""}<p><b>Alternatywa:</b> ${esc(e.alt)||"–"}</p>${e.act?`<p class="sm"><b>Krok:</b> ${esc(e.act)}</p>`:""}</details><button class="btn x" data-a="del" data-v="${e.id}">${cd==e.id?"Na pewno usunąć?":"Usuń zapis"}</button></div>`}).join("")}
+function R(){$("#app").innerHTML=(tab=="new"?vNew():tab=="lib"?vLib():vHist())+`<p class="foot">Narzędzie wspiera pracę własną i nie zastępuje konsultacji z terapeutą. Opisy zniekształceń na podstawie materiału © Carol Vivyan (getselfhelp.co.uk), w polskim tłumaczeniu.</p>`;
+$("#nav").innerHTML=[["new","✍️","Nowy zapis"],["lib","🧩","Schematy"],["hist","📖","Historia"]].map(x=>`<button class="${tab==x[0]?"on":""}" data-a="tab" data-v="${x[0]}" aria-label="${x[2]}"><span>${x[1]}</span>${x[2]}</button>`).join("")}
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;f[k]=e.target.type=="range"?+e.target.value:e.target.value;if(e.target.type=="range"){const o=$("#o-"+k);if(o)o.textContent=f[k]+"%"}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;let up=false;
+if(a=="tab"){tab=v;cd=null;up=true}
+else if(a=="next"){if(step==0&&!f.sit.trim())return T("Opisz najpierw sytuację");if(step==1&&!f.th.trim())return T("Wpisz myśl, aby przejść dalej");step++;up=true}
+else if(a=="back"){step--;up=true}
+else if(a=="em"||a=="ds"){const l=f[a],i=l.indexOf(v);i<0?l.push(v):l.splice(i,1)}
+else if(a=="save"){S.unshift({...f,id:Date.now()});P();f=bl();step=0;tab="hist";up=true;T("Zapisano w dzienniku")}
+else if(a=="del"){if(cd==v){S=S.filter(x=>x.id!=v);P();cd=null}else cd=v}
+R();if(up)scrollTo({top:0,behavior:"smooth"})});
+R();
+</script>
+</body>
+</html>
