@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trudna sytuacja – krok po kroku</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{--bg:#edf3f0;--card:#fbfdfc;--ink:#1c2a26;--mute:#566a63;--line:#d3e2db;--accent:#2b7a66;--on-accent:#fff;--soft:#dcebe4;--sand:#b98f4f;--sand-soft:#f4ecdc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1714;--card:#16231f;--ink:#e5f0eb;--mute:#9db2aa;--line:#2a3e37;--accent:#5fbd9b;--on-accent:#0b1a14;--soft:#1d332b;--sand:#d4b077;--sand-soft:#2a251a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1714;--card:#16231f;--ink:#e5f0eb;--mute:#9db2aa;--line:#2a3e37;--accent:#5fbd9b;--on-accent:#0b1a14;--soft:#1d332b;--sand:#d4b077;--sand-soft:#2a251a;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:4px 2px 10px;color:var(--mute);font-size:.9rem}
+.track{display:flex;gap:4px;margin-bottom:18px}
+.track i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.track i.done{background:var(--accent);opacity:.55}
+.track i.now{background:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px}
+h1,h2,h3,legend{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em}
+h2{font-size:1.85rem;line-height:1.2;margin:0 0 6px;outline:none}
+.lead{margin:0 0 20px;color:var(--mute)}
+.field{margin:0 0 20px}
+.field label,.field .q{display:block;font-family:Newsreader,Georgia,serif;font-size:1.3rem;line-height:1.3;margin-bottom:2px}
+.hint{margin:0 0 8px;color:var(--mute);font-size:.92rem}
+textarea{width:100%;min-height:104px;resize:vertical;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;line-height:1.5}
+textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea:focus{border-color:var(--accent)}
+.fly{border:1.5px dashed var(--sand);background:var(--sand-soft);border-radius:16px;padding:14px 14px 4px}
+.fly textarea{background:var(--card)}
+.choices{display:grid;gap:10px}
+.choice{display:block;width:100%;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.choice[aria-checked="true"]{border-color:var(--accent);background:var(--soft);box-shadow:inset 4px 0 0 var(--accent)}
+.nav{display:flex;gap:10px;margin-top:22px}
+.btn{min-height:48px;padding:0 22px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btn.main{flex:1;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sec{padding:16px 0;border-top:1px solid var(--line)}
+.sec:first-of-type{border-top:0;padding-top:0}
+.sec header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.sec h3{margin:0;font-size:1.3rem}
+.edit{background:none;border:0;color:var(--accent);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;padding:8px 0}
+.sec dt{color:var(--mute);font-size:.9rem;margin-top:8px}
+.sec dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sec dd.empty{color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.actions .btn{flex:1 1 180px}
+.note{margin:16px 2px 0;color:var(--mute);font-size:.85rem}
+#msg{min-height:1.4em;margin:10px 2px 0;color:var(--accent);font-size:.92rem}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}}}
+@media (max-width:420px){.card{padding:20px 16px}h2{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><span id="where"></span><span>Bez oceniania. Pisz tyle, ile chcesz.</span></div>
+  <div class="track" id="track" aria-hidden="true"></div>
+  <section class="card" id="card"></section>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <p class="note">Odpowiedzi zapisują się tylko w tej przeglądarce, na tym urządzeniu.</p>
+</main>
+<script>
+const STEPS=[
+ {id:'sytuacja',nav:'Sytuacja',title:'Sytuacja trudna',lead:'Zacznij od opisania, co się dzieje. Najpierw po swojemu, potem z dystansu.',fields:[
+  {k:'co',q:'Co dokładnie się dzieje?',h:'Kto, gdzie, kiedy, co się stało?'},
+  {k:'mucha',q:'Co widzi mucha na ścianie?',h:'Opisz tę samą sytuację z boku, jak kamera: tylko to, co da się zobaczyć i usłyszeć, bez ocen i domysłów.',fly:1}]},
+ {id:'wnetrze',nav:'Wnętrze',title:'Odczucia z wnętrza',lead:'Co dzieje się w Tobie w tej sytuacji?',fields:[
+  {k:'cialo',q:'Ciało',h:'Napięcie, tętno, oddech, ciężar, ciepło, zimno…'},
+  {k:'mysli',q:'Myśli',h:'Jakie zdania i obrazy przychodzą Ci do głowy?'},
+  {k:'emocje',q:'Emocje',h:'Jak je nazwiesz? Jak silne są, w skali 0–100?'}]},
+ {id:'zewnatrz',nav:'Zachowanie',title:'Co pokazuję na zewnątrz',lead:'Moje zachowanie: co robię, gdy to się dzieje?',fields:[
+  {k:'zcialo',q:'Co robię ze swoim ciałem?',h:'Np. napinam się, wycofuję, unikam wzroku, zastygam, ruszam się szybciej.'},
+  {k:'zmysli',q:'Co robię z myślami?',h:'Np. analizuję w kółko, odpycham je, zagłuszam, odwracam uwagę.'}]},
+ {id:'wplyw',nav:'Skutki',title:'Jak to zachowanie na mnie wpływa?',lead:'Spójrz na skutki w dwóch skalach czasu.',fields:[
+  {k:'krotko',q:'Co daje mi to na teraz? (krótkofalowo)',h:'Co się dzięki temu zmienia od razu?'},
+  {k:'dlugo',q:'Co, gdyby trwało kilka godzin, codziennie albo byłoby ekstremalne? (długofalowo)',h:'Jak by to wpłynęło na Ciebie, Twoje relacje i codzienność?'}]},
+ {id:'decyzja',nav:'Decyzja',title:'Czy chcę działać tak jak dotychczas?',lead:'Wybierz odpowiedź, która jest dziś najbliższa prawdy.',choice:{k:'decyzja',opts:[['tak','Tak, chcę działać tak jak dotychczas'],['nie','Nie, chcę spróbować inaczej'],['niewiem','Jeszcze nie wiem']]}},
+ {id:'inaczej',nav:'Inaczej',title:'Jeżeli nie, to co mógłbym zrobić innego?',lead:'Wypisz pomysły, nawet te nieidealne. Pomyśl o ciele, myślach i działaniu.',fields:[
+  {k:'inne',q:'Co mógłbym zrobić innego?',h:'Jedna rzecz albo kilka.'}]},
+ {id:'nowe',nav:'Skutki zmiany',title:'Jak mogłaby wpłynąć na mnie ta zmiana?',lead:'Te same dwie skale czasu, ale dla nowego zachowania.',fields:[
+  {k:'nkrotko',q:'Co mi to da krótkofalowo?',h:'Co zmieni się od razu, nawet jeśli będzie trudniej?'},
+  {k:'ndlugo',q:'Co, gdyby to zachowanie było powtarzane długo lub przez kilka lat?',h:'Jakie życie z tego wynika?'}]},
+ {id:'koniec',nav:'Podsumowanie',title:'Twoja mapa sytuacji',lead:'Przejrzyj całość, popraw dowolną część albo skopiuj.'}
+];
+const LAST=STEPS.length-1, KEY='krok-po-kroku-v1';
+let S={step:0,a:{}};
+try{const p=JSON.parse(localStorage.getItem(KEY)||'null');if(p&&typeof p==='object'){S.a=(p.a&&typeof p.a==='object')?p.a:{};if(Number.isInteger(p.step))S.step=Math.min(Math.max(p.step,0),LAST)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const skipAlt=()=>S.a.decyzja==='tak';
+const visible=()=>STEPS.filter(s=>!(skipAlt()&&(s.id==='inaczej'||s.id==='nowe')));
+let resetArmed=false;
+
+function go(i){S.step=i;save();resetArmed=false;$('msg').textContent='';render(true)}
+function next(){let i=S.step+1;if(STEPS[S.step].id==='decyzja'&&skipAlt())i=LAST;go(i)}
+function back(){let i=S.step-1;if(S.step===LAST&&skipAlt())i=4;go(Math.max(i,0))}
+
+function render(focus){
+  const s=STEPS[S.step],card=$('card'),vis=visible(),pos=vis.indexOf(s);
+  $('where').textContent=s.id==='koniec'?'Podsumowanie':'Krok '+(pos+1)+' z '+vis.length;
+  const tr=$('track');tr.textContent='';
+  vis.forEach((v,i)=>tr.appendChild(el('i',i<pos?'done':i===pos?'now':'')));
+  card.textContent='';
+  const h=el('h2',null,s.title);h.tabIndex=-1;h.id='h';card.appendChild(h);
+  card.appendChild(el('p','lead',s.lead));
+  if(s.fields)s.fields.forEach(f=>{
+    const w=el('div','field'+(f.fly?' fly':''));
+    const l=el('label',null,f.q);l.htmlFor='f-'+f.k;
+    const hint=el('p','hint',f.h);hint.id='h-'+f.k;
+    const t=document.createElement('textarea');t.id='f-'+f.k;t.value=S.a[f.k]||'';t.setAttribute('aria-describedby',hint.id);t.rows=3;
+    t.addEventListener('input',()=>{S.a[f.k]=t.value;save()});
+    w.append(l,hint,t);card.appendChild(w);
+  });
+  if(s.choice){
+    const g=el('div','choices');g.setAttribute('role','radiogroup');g.setAttribute('aria-labelledby','h');
+    s.choice.opts.forEach(([v,txt])=>{
+      const b=el('button','choice',txt);b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',String(S.a.decyzja===v));
+      b.onclick=()=>{S.a.decyzja=v;save();render()};g.appendChild(b);
+    });
+    card.appendChild(g);
+    if(S.a.decyzja==='tak')card.appendChild(el('p','note','W porządku. Przejdziemy od razu do podsumowania, a do alternatyw możesz wrócić w dowolnej chwili.'));
+  }
+  if(s.id==='koniec')summary(card);
+  const nav=el('div','nav');
+  if(S.step>0){const b=el('button','btn','Wstecz');b.type='button';b.onclick=back;nav.appendChild(b)}
+  if(s.id!=='koniec'){
+    const n=el('button','btn main',STEPS[S.step+1].id==='koniec'||(s.id==='decyzja'&&skipAlt())?'Zobacz podsumowanie':'Dalej');
+    n.type='button';n.onclick=next;if(s.choice&&!S.a.decyzja)n.disabled=true;nav.appendChild(n);
+  }
+  card.appendChild(nav);
+  if(focus){h.focus({preventScroll:true});window.scrollTo({top:0})}
+}
+
+const DEC={tak:'Tak, chcę działać tak jak dotychczas',nie:'Nie, chcę spróbować inaczej',niewiem:'Jeszcze nie wiem'};
+function rows(s){
+  if(s.choice)return[['Odpowiedź',DEC[S.a.decyzja]||'']];
+  return s.fields.map(f=>[f.q,(S.a[f.k]||'').trim()]);
+}
+function summary(card){
+  STEPS.forEach((s,i)=>{
+    if(i===LAST||(skipAlt()&&(s.id==='inaczej'||s.id==='nowe')))return;
+    const sec=el('div','sec'),hd=el('header');hd.appendChild(el('h3',null,s.title));
+    const e=el('button','edit','Edytuj');e.type='button';e.setAttribute('aria-label','Edytuj: '+s.title);e.onclick=()=>go(i);hd.appendChild(e);
+    const dl=el('dl');dl.style.margin='0';
+    rows(s).forEach(([q,a])=>{dl.appendChild(el('dt',null,q));dl.appendChild(el('dd',a?'':'empty',a||'Bez odpowiedzi'))});
+    sec.append(hd,dl);card.appendChild(sec);
+  });
+  const act=el('div','actions');
+  const c=el('button','btn main','Skopiuj całość');c.type='button';c.onclick=copyAll;
+  const r=el('button','btn','Zacznij od nowa');r.type='button';
+  r.onclick=()=>{if(!resetArmed){resetArmed=true;r.textContent='Na pewno? Kliknij ponownie';return}
+    S={step:0,a:{}};save();resetArmed=false;render(true)};
+  act.append(c,r);card.appendChild(act);
+}
+function asText(){
+  const out=[];
+  STEPS.forEach((s,i)=>{
+    if(i===LAST||(skipAlt()&&(s.id==='inaczej'||s.id==='nowe')))return;
+    out.push(s.title);rows(s).forEach(([q,a])=>out.push(q+'\n'+(a||'—')));out.push('');
+  });
+  return out.join('\n').trim();
+}
+async function copyAll(){
+  const txt=asText();let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
+    try{const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}
+  }
+  $('msg').textContent=ok?'Skopiowano do schowka.':'Nie udało się skopiować. Zaznacz tekst ręcznie.';
+}
+render();
+</script>
+</body>
+</html>
