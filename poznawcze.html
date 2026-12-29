@@ -1,1 +1,2839 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Techniki Terapii Poznawczej — Arkusze Robocze</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            mint: {
+              bg: '#F6FAF8',
+              soft: '#E6F2EE',
+              border: '#D5E5DF',
+              accent: '#2D7D67',
+              dark: '#1B5E4B',
+              darker: '#134638',
+              ink: '#162B24',
+              muted: '#4B635B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #F6FAF8;
+      --bg-card: #FFFFFF;
+      --mint-primary: #1B5E4B;
+      --mint-hover: #134638;
+      --mint-accent: #2D7D67;
+      --mint-soft: #E6F2EE;
+      --text-main: #162B24;
+      --text-muted: #4B635B;
+      --border-subtle: #DCE8E3;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Niestandardowe suwaki w kolorze ciemnej mięty */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #DCE8E3;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1B5E4B;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(22, 43, 36, 0.25);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: #134638;
+      transform: scale(1.1);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1B5E4B;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(22, 43, 36, 0.25);
+      cursor: pointer;
+    }
+
+    /* Auto-rozszerzające się textarea */
+    textarea.auto-grow {
+      resize: none;
+      overflow-y: hidden;
+      min-height: 44px;
+      line-height: 1.5;
+    }
+
+    /* Subtelny scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBE0D8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A9C9BD;
+    }
+
+    /* Elementy widoczne tylko w druku */
+    .print-only {
+      display: none;
+    }
+
+    /* Reguły drukowania / zapisu jako PDF */
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm 14mm 16mm 14mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #162B24 !important;
+        font-size: 11pt !important;
+        line-height: 1.45 !important;
+      }
+
+      .no-print,
+      aside,
+      #mobileHeader,
+      #sidebarBackdrop,
+      #toastContainer,
+      #confirmModal {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .print-inline {
+        display: inline !important;
+      }
+
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+      }
+
+      #sheetContainer {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        background: #FFFFFF !important;
+      }
+
+      /* Zamiana inputów/textarea na czysty druk bez ucinania */
+      textarea,
+      input[type="text"],
+      input[type="date"],
+      input[type="number"] {
+        border-color: #CBD5D1 !important;
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        color: #162B24 !important;
+      }
+
+      textarea.auto-grow {
+        display: none !important;
+      }
+
+      .print-textarea-mirror {
+        display: block !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        min-height: 24px;
+        padding: 4px 2px;
+        color: #162B24 !important;
+      }
+
+      input[type="range"] {
+        display: none !important;
+      }
+
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        page-break-inside: auto;
+      }
+
+      tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+
+      thead {
+        display: table-header-group;
+      }
+
+      .avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      svg {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row bg-mint-bg text-mint-ink">
+
+  <!-- Mobilny nagłówek -->
+  <header id="mobileHeader" class="no-print lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-mint-border px-4 py-3 flex items-center justify-between">
+    <button id="openSidebarBtn" type="button" class="p-2 -ml-2 rounded-xl text-mint-dark hover:bg-mint-soft transition" aria-label="Otwórz menu technik">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+    <div class="text-center">
+      <div class="text-xs font-semibold uppercase tracking-wider text-mint-accent">Terapia Poznawcza</div>
+      <div id="mobileCurrentTitle" class="text-sm font-semibold text-mint-ink truncate max-w-[200px]">Arkusze robocze</div>
+    </div>
+    <button id="mobilePrintBtn" type="button" class="p-2 -mr-2 rounded-xl text-mint-dark hover:bg-mint-soft transition" aria-label="Drukuj lub zapisz jako PDF">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Tło dla mobilnego sidebara -->
+  <div id="sidebarBackdrop" class="no-print fixed inset-0 bg-mint-ink/30 backdrop-blur-[1px] z-40 hidden lg:hidden"></div>
+
+  <!-- Lewy panel nawigacyjny (Sidebar) -->
+  <aside id="sidebar" class="no-print fixed lg:sticky top-0 left-0 z-50 h-screen w-80 max-w-[85vw] bg-white border-r border-mint-border flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shrink-0">
+    <div class="p-5 border-b border-mint-border/70">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-mint-dark text-white flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-sm font-bold text-mint-ink leading-tight">Terapia Poznawcza</h1>
+            <p class="text-xs text-mint-muted">22 interaktywne arkusze</p>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-mint-muted hover:bg-mint-soft hover:text-mint-dark" aria-label="Zamknij menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Wyszukiwarka technik -->
+      <div class="relative">
+        <svg class="w-4 h-4 text-mint-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+        <input id="searchInput" type="text" placeholder="Szukaj techniki..." class="w-full pl-9 pr-3 py-2 text-sm bg-mint-bg border border-mint-border rounded-xl focus:outline-none focus:ring-2 focus:ring-mint-dark/25 focus:border-mint-dark transition placeholder:text-mint-muted/70" />
+      </div>
+    </div>
+
+    <!-- Lista kategorii i technik -->
+    <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-5"></nav>
+
+    <div class="p-4 border-t border-mint-border/70 text-[11px] text-mint-muted flex items-center justify-between bg-mint-bg/50">
+      <span class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-mint-accent"></span>
+        Autozapis lokalny aktywny
+      </span>
+      <span id="savedCountBadge" class="font-medium text-mint-dark"></span>
+    </div>
+  </aside>
+
+  <!-- Główny obszar roboczy -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-10">
+    <div id="sheetContainer" class="max-w-4xl mx-auto bg-white rounded-2xl border border-mint-border shadow-[0_4px_24px_rgba(27,94,75,0.05)] p-5 sm:p-8 lg:p-10">
+      <!-- Górny pasek aktywnej techniki -->
+      <div class="border-b border-mint-border pb-5 mb-6">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+          <div>
+            <div id="sheetCategory" class="text-xs font-semibold uppercase tracking-wider text-mint-accent mb-1.5"></div>
+            <h2 id="sheetTitle" class="text-2xl sm:text-3xl font-bold text-mint-ink tracking-tight"></h2>
+          </div>
+
+          <div class="no-print flex flex-wrap items-center gap-2 shrink-0">
+            <button id="toggleDescBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-mint-border text-mint-ink bg-white hover:bg-mint-soft hover:border-mint-accent/40 transition flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-mint-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="toggleDescLabel">Ukryj opis</span>
+            </button>
+
+            <button id="clearSheetBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-mint-border text-mint-muted bg-white hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span>Wyczyść arkusz</span>
+            </button>
+
+            <button id="printSheetBtn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-mint-dark text-white hover:bg-mint-darker shadow-sm transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+              </svg>
+              <span>Drukuj / Zapisz jako PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Opis teoretyczny techniki -->
+        <div id="sheetDescriptionBox" class="mt-4 p-4 rounded-xl bg-mint-soft/65 border border-mint-border/80 text-sm text-mint-ink/90 leading-relaxed space-y-2"></div>
+      </div>
+
+      <!-- Właściwa zawartość arkusza -->
+      <div id="sheetContent" class="space-y-6"></div>
+
+      <!-- Stopka widoczna tylko w druku -->
+      <div class="print-only mt-8 pt-4 border-t border-mint-border text-xs text-mint-muted flex justify-between">
+        <span>Techniki Terapii Poznawczej — Arkusz Roboczy</span>
+        <span id="printDateFooter"></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal potwierdzenia wyczyszczenia arkusza -->
+  <div id="confirmModal" class="no-print fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-mint-ink/40 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl border border-mint-border shadow-xl max-w-md w-full p-6">
+      <h3 class="text-lg font-bold text-mint-ink mb-2">Wyczyścić ten arkusz?</h3>
+      <p class="text-sm text-mint-muted mb-6">Wszystkie Twoje wpisy w bieżącej technice zostaną trwale usunięte. Pozostałe techniki pozostaną nietknięte.</p>
+      <div class="flex justify-end gap-2.5">
+        <button id="cancelClearBtn" type="button" class="px-4 py-2 text-sm font-medium rounded-xl border border-mint-border text-mint-ink hover:bg-mint-bg transition">Anuluj</button>
+        <button id="confirmClearBtn" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-red-600 text-white hover:bg-red-700 transition">Wyczyść arkusz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Powiadomienia Toast -->
+  <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-50 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // DANE STATYCZNE Z MATERIAŁÓW „TECHNIKI TERAPII POZNAWCZEJ”
+    // =========================================================================
+
+    const CATEGORIES = [
+      { id: 'cat1', name: '1. Ujawnianie myśli i założeń' },
+      { id: 'cat2', name: '2. Ocena i podważanie słuszności myśli' },
+      { id: 'cat3', name: '3. Ocena założeń, zasad i schematów' },
+      { id: 'cat4', name: '4. Napady paniki' }
+    ];
+
+    const DISTORTIONS_LIST = [
+      { id: 1, name: 'Nadmierne uogólnianie', desc: 'Nadużywanie słów: zawsze, nigdy, wszystko, wszyscy, każdy, nikt (np. „nigdy nic mi się nie udaje”, „nikt mnie nigdy nie pokocha”).' },
+      { id: 2, name: 'Myślenie dychotomiczne', desc: 'Postrzeganie zdarzeń lub ludzi w kategoriach czarno-białych — wszystko albo nic (np. „wszyscy mnie odrzucają”, „to była kompletna strata czasu”).' },
+      { id: 3, name: 'Przepowiadanie przyszłości', desc: 'Przewidywanie przyszłości w czarnych barwach (np. „może być już tylko gorzej”, „obleję egzamin”, „nie dostanę pracy”).' },
+      { id: 4, name: 'Katastrofizacja', desc: 'Przekonanie, że to, co się stało lub stanie, będzie okropne i nie do zniesienia (np. „zwariuję”, „zemdleję”, „to już koniec”).' },
+      { id: 5, name: 'Wyciąganie pochopnych wniosków', desc: 'Pochopne wnioskowanie z pojedynczego słowa, gestu lub zachowania (np. „nie dzwonił rano, już mu na mnie nie zależy”).' },
+      { id: 6, name: 'Personalizacja', desc: 'Branie na siebie niewspółmiernej odpowiedzialności za negatywne zdarzenia (np. „to przeze mnie się stało”, „to przeze mnie zachorował”).' },
+      { id: 7, name: 'Czytanie w myślach', desc: 'Zakładanie, że wiemy, co inni o nas myślą, bez dowodów (np. „on myśli, że jestem nudny/nieładna”).' },
+      { id: 8, name: 'Etykietowanie', desc: 'Przypisywanie negatywnych cech sobie lub innym (np. „ale ze mnie idiotka”, „jestem nieudacznikiem”).' },
+      { id: 9, name: 'Uzasadnienie emocjonalne', desc: 'Traktowanie własnych emocji jako dowodu na stan rzeczywistości (np. „skoro się boję, to coś musi mi grozić”).' },
+      { id: 10, name: 'Minimalizowanie / pomijanie pozytywów', desc: 'Uznawanie własnych osiągnięć za błahe („tak, ale…”, „ten egzamin był łatwy, dopiero następny będzie trudny”).' },
+      { id: 11, name: 'Selektywna uwaga', desc: 'Skupianie się wyłącznie na aspektach negatywnych (np. interpretowanie czyjejś miny wyłącznie jako wyrazu znudzenia).' },
+      { id: 12, name: 'Nadużywanie imperatywów (powinności)', desc: 'Interpretowanie zdarzeń przez pryzmat „muszę”, „powinienem” zamiast tego, co jest (np. „muszę osiągać najlepsze rezultaty”).' },
+      { id: 13, name: 'Nieumiejętność zakwestionowania myśli', desc: 'Odrzucanie dowodów i argumentów podważających negatywną myśl (np. „nie można mnie kochać” przy pomijaniu dowodów sympatii).' },
+      { id: 14, name: 'Niesprawiedliwe porównania', desc: 'Przyjmowanie nierealistycznych standardów i porównywanie się wyłącznie z osobami, którym idzie lepiej.' },
+      { id: 15, name: 'Żal odnoszący się do przeszłości', desc: 'Skupianie się na tym, co można było zrobić lepiej dawniej, zamiast na tym, co można zrobić teraz.' },
+      { id: 16, name: 'Obwinianie', desc: 'Uznawanie innej osoby za wyłączne źródło negatywnych doznań i brak odpowiedzialności za własne zmiany.' },
+      { id: 17, name: 'Myślenie „co będzie, jeśli”', desc: 'Bezustanne zadawanie pytań „co będzie, jeśli coś się wydarzy”, gdzie żadna odpowiedź nie daje spokoju.' },
+      { id: 18, name: 'Ocenianie', desc: 'Patrzenie na siebie i innych przez pryzmat czarno-białych ocen (dobry–zły, lepszy–gorszy) wobec arbitralnych norm.' }
+    ];
+
+    const DEFAULT_ASSUMPTIONS = [
+      'Muszę wszystko robić perfekcyjnie.',
+      'Jeśli coś mi się nie uda, to oznacza, że jestem do niczego.',
+      'Nie zniosę porażki.',
+      'Muszę uzyskać aprobatę wszystkich, aby się lubić.',
+      'Jeśli ktoś ma o mnie gorszą opinię, to oznacza, że ja także muszę się gorzej oceniać.',
+      'Nie mogę znieść sytuacji, w której ludzie źle o mnie myślą.',
+      'Trzeba robić na ludziach wrażenie swoją osobowością.',
+      'Jeśli nie będę idealny, to ludzie mnie nie polubią.',
+      'Jedni ludzie są lepsi niż inni.',
+      'Jeśli nie mam co do czegoś pewności, to zapewne mi się to nie uda.',
+      'Muszę dysponować wszystkimi informacjami, nim podejmę decyzję.',
+      'Nie powinienem być smutny, czuć lęku, złości.',
+      'Inni powinni robić wszystko tak, jak chcę.',
+      'Jeśli popełnię błąd, to powinienem się skrytykować.',
+      'Jeśli ktoś mnie obrazi, to powinienem się zemścić.'
+    ];
+
+    const DAS_QUESTIONS = [
+      'Słowa krytyki z pewnością wyprowadzą z równowagi osobę, do której ta krytyka jest skierowana.',
+      'Aby zadowolić innych ludzi, najlepiej zapomnieć o własnych zainteresowaniach i potrzebach.',
+      'Muszę się czuć doceniany, żebym się czuł szczęśliwy.',
+      'Jeżeli ktoś, kto jest dla mnie ważny, oczekuje, że coś zrobię, to bezwzględnie powinienem to zrobić.',
+      'Moja wartość zależy w znacznym stopniu od tego, co inni o mnie myślą.',
+      'Nie znajdę szczęścia, jeśli nie będę przez kogoś kochany.',
+      'Jeżeli inni Cię nie lubią, to na pewno będziesz czuł się mniej szczęśliwy.',
+      'Jeżeli osoby, na których mi zależy i które darzę uczuciem mnie odrzucą, to znaczy, że coś ze mną nie w porządku.',
+      'Jeżeli osoba, którą kocham, nie kocha mnie, to oznacza, że nie można mnie kochać.',
+      'Izolacja od ludzi musi prowadzić do bycia nieszczęśliwym.',
+      'Jeżeli mam być coś wart, to muszę przynajmniej pod jakimś względem być naprawdę wyjątkowym.',
+      'Muszę być użyteczny, produktywny, kreatywny, w przeciwnym razie życie nie będzie miało sensu.',
+      'Ludzie, którzy mają dobre pomysły, są więcej warci niż ci, którzy ich nie mają.',
+      'Jeżeli nie poradzę sobie tak dobrze, jak inni, to będzie to znaczyło, że jestem gorszy.',
+      'Jeśli nie powiedzie mi się w pracy, to znaczy, że jako człowiek jestem do niczego.',
+      'Jeżeli nie potrafię zrobić czegoś dobrze, to nie ma właściwie sensu, żebym się za to zabierał.',
+      'Ujawnianie słabości przynosi wstyd.',
+      'Człowiek powinien próbować być najlepszy we wszystkim, czego się podejmuje.',
+      'Mój błąd powinien mnie zdenerwować.',
+      'Jeżeli nie ustawię sobie wysoko poprzeczki, to prawdopodobnie skończę jako człowiek drugiej kategorii.',
+      'Jeżeli będę mocno wierzyć, że na coś zasługuję, to mam powody oczekiwać, że powinienem to dostać.',
+      'Jeżeli natkniesz się na przeszkody na drodze do osiągnięcia tego, na czym Ci zależy, niezawodnie czeka Cię frustracja.',
+      'Jeżeli będę stawiał potrzeby innych przed swoimi potrzebami, to powinienem otrzymać od innych pomoc, kiedy będę jej potrzebował.',
+      'Jeżeli będę dobrym mężem (żoną), to moja małżonka (małżonek) będzie musiała (musiał) mnie kochać.',
+      'Jeżeli będę wobec kogoś miły, to mogę oczekiwać, że będzie mnie traktował tak, jak ja traktuję jego.',
+      'Powinienem brać odpowiedzialność za to, jak ludzie się czują i zachowują, kiedy są blisko mnie.',
+      'Jeśli skrytykuję to, jak ktoś coś robi i ta osoba się rozzłości albo rozżali, to znaczy, że ja ją wyprowadziłem z równowagi.',
+      'Aby być człowiekiem wartościowym, dobrym i moralnym, muszę próbować pomagać wszystkim, którzy tego potrzebują.',
+      'Problemy emocjonalne lub przejawy złego zachowania dziecka to dowód porażki rodziców w jakiejś ważnej sferze wychowawczej.',
+      'Powinienem umieć wszystkich zadowalać.',
+      'Nie mogę oczekiwać, że będę umiał opanować uczucia, kiedy zdarzy się coś złego.',
+      'Nie ma sensu próbować zmienić emocji wyprowadzających ze stanu równowagi, ponieważ są one ważne i stanowią nieodłączną część życia.',
+      'Moje nastroje są przede wszystkim wynikiem czynników pozostających poza moją kontrolą, takich jak przeszłość, biochemia mojego organizmu, cykle hormonalne, biorytmy, przypadek czy los.',
+      'To, czy czuję szczęście, czy nie, zależy w znacznym stopniu od tego, co się ze mną dzieje.',
+      'Ludzie, którzy noszą znamiona sukcesu (wygląd, ubiór, status, zamożność, sława) muszą być szczęśliwsi niż ci, którzy nie sprawiają takiego wrażenia.'
+    ];
+
+    const DAS_DIMENSIONS = [
+      { id: 'aprobata', label: 'I. Aprobata', range: [0, 4] },
+      { id: 'milosc', label: 'II. Miłość', range: [5, 9] },
+      { id: 'osiagniecia', label: 'III. Osiągnięcia', range: [10, 14] },
+      { id: 'perfekcjonizm', label: 'IV. Perfekcjonizm', range: [15, 19] },
+      { id: 'naleznosc', label: 'V. Co mi się należy', range: [20, 24] },
+      { id: 'moc', label: 'VI. Moc sprawcza', range: [25, 29] },
+      { id: 'autonomia', label: 'VII. Autonomia', range: [30, 34] }
+    ];
+
+    const PANIC_THOUGHTS = [
+      'mam / będę miał(a) zawał serca',
+      'uduszę się',
+      'zaraz umrę',
+      'zaraz zemdleję',
+      'sparaliżuje mnie',
+      'nie uda mi się stąd wydostać',
+      'nie uda mi się dostać do domu',
+      'ten stan się nigdy nie skończy',
+      'zaraz zacznę się trząść',
+      'zaraz zwymiotuję',
+      'stracę panowanie nad sobą',
+      'zaraz zwariuję',
+      'zacznę krzyczeć',
+      'zaraz oszaleję, stracę zmysły',
+      'nie zdążę do łazienki',
+      'stracę przytomność i upadnę'
+    ];
+
+    const HOURS_LIST = [
+      '6:00', '7:00', '8:00', '9:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00',
+      '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00', '24:00', '1:00'
+    ];
+
+    const DEFENSE_QUESTIONS = [
+      'Jakie prawo złamał oskarżony?',
+      'O jakie przestępstwa się go oskarża?',
+      'Czy istnieją miażdżące dowody przeciw niemu?',
+      'Czy sąd uznałby go winnym?',
+      'Czy istnieją inne przyczyny zachowania oskarżonego?',
+      'Czy oskarżony działał w złej wierze?',
+      'Czy ktoś jeszcze jest winny?',
+      'Czy ktoś jeszcze ponosi odpowiedzialność?'
+    ];
+
+    const SHOULD_QUESTIONS = [
+      '1. Jakie są przesłanki, dowody, argumenty logiczne, że powinno się X?',
+      '2. Jaka jest geneza tej zasady? Kto, jaki autorytet zarządził, że mam być X?',
+      '3. Czy ta zasada odnosi się do innych osób?',
+      '4. Czy ta zasada może być raczej opisem preferencji niż doktryną?'
+    ];
+
+    // =========================================================================
+    // DEFINICJE WSZYSTKICH 22 TECHNIK
+    // =========================================================================
+
+    const TECHNIQUES = [
+      {
+        id: 't1',
+        num: 1,
+        cat: 'cat1',
+        title: 'Jak myśli wpływają na uczucia',
+        desc: `
+          <p>Sposób, w jaki interpretujemy zdarzenia, określa nasze uczucia i zachowanie: <strong>myśli są zjawiskiem odrębnym od uczuć</strong> oraz <strong>wywołują uczucia</strong>. W pracy poznawczej nie kwestionujemy uczuć — analizujemy i kwestionujemy myśli, które je wywołują.</p>
+          <p class="text-mint-dark"><strong>Przykład:</strong> Myśl: „Myślę, że nikomu na mnie nie zależy” → Uczucie: „Więc czuję samotność, odrzucenie”.</p>
+        `
+      },
+      {
+        id: 't2',
+        num: 2,
+        cat: 'cat1',
+        title: 'Odróżnianie myśli od faktów',
+        desc: `
+          <p>Myśli mają postać hipotez, poglądów i domysłów — mogą być zgodne z rzeczywistością lub z nią sprzeczne. <strong>Wiara, że coś jest prawdziwe, nie czyni tego prawdą.</strong></p>
+          <p class="text-mint-dark"><strong>Przykład:</strong> Myśl „Nie powiedzie mi się na egzaminie” wywołuje beznadzieję i rezygnację z nauki. Zauważenie faktu „Mam szansę na dobrą ocenę, jeśli się przygotuję” budzi nadzieję i motywuje do działania.</p>
+        `
+      },
+      {
+        id: 't3',
+        num: 3,
+        cat: 'cat1',
+        title: 'Ocena nasilenia emocji i wiary w trafność myśli',
+        desc: `
+          <p>Nasilenie emocji oraz siła wiary w słuszność myśli bywają zmienne. Oceń je na skali <strong>0–100</strong>, gdzie 0 oznacza całkowity brak, a 100 największe możliwe nasilenie.</p>
+          <div class="mt-2 pt-2 border-t border-mint-border/70 grid grid-cols-5 text-[11px] text-center text-mint-muted font-medium">
+            <div>0<br/>brak</div>
+            <div>25<br/>lekki</div>
+            <div>50<br/>umiarkowany</div>
+            <div>75<br/>głęboki</div>
+            <div>100<br/>b. głęboki</div>
+          </div>
+        `
+      },
+      {
+        id: 't4',
+        num: 4,
+        cat: 'cat1',
+        title: 'Analiza zmienności przekonania',
+        desc: `
+          <p>Siła i wiarygodność naszych przekonań ulega zmianie — jest elastyczna. Obserwuj w ciągu dnia, w jakich momentach i przy jakich zajęciach wiara w negatywną myśl słabnie, a kiedy rośnie.</p>
+        `
+      },
+      {
+        id: 't5',
+        num: 5,
+        cat: 'cat1',
+        title: 'Klasyfikowanie zniekształceń w myśleniu',
+        desc: `
+          <p class="italic text-mint-dark">„Uważaj, co do siebie mówisz, bo może się okazać, że słuchasz.” — Antoni Korzybski</p>
+          <p>Przykre emocje często wiążą się z tendencyjnością w myśleniu. Jedna myśl automatyczna może zawierać więcej niż jedno zniekształcenie poznawcze (np. przepowiadanie przyszłości i czytanie w myślach).</p>
+        `
+      },
+      {
+        id: 't6',
+        num: 6,
+        cat: 'cat1',
+        title: 'Strzałka w dół i prawdopodobieństwo sekwencji',
+        desc: `
+          <p>Technika pomaga dotrzeć do głębokich, podstawowych obaw leżących u podłoża myśli automatycznej, a następnie ocenić realne prawdopodobieństwo (0–100%) całej sekwencji zdarzeń.</p>
+          <p class="text-mint-dark"><strong>Pytania pomocnicze:</strong> Dlaczego byłby to problem? Co by się stało? Co by to dla mnie oznaczało? I co wtedy? Co by się stało, gdyby okazało się, że to prawda?</p>
+        `
+      },
+      {
+        id: 't7',
+        num: 7,
+        cat: 'cat1',
+        title: 'Odgadywanie negatywnej myśli',
+        desc: `
+          <p>Gdy emocje są bardzo silne i trudno od razu nazwać towarzyszącą im myśl, zapytaj siebie: <em>„Jakie myśli zazwyczaj towarzyszą takim emocjom? Czy jest możliwe, że mówię do siebie…?”</em></p>
+        `
+      },
+      {
+        id: 't8',
+        num: 8,
+        cat: 'cat2',
+        title: 'Definiowanie pojęć (technika semantyczna)',
+        desc: `
+          <p>Gdy używasz wobec siebie etykiet (np. „jestem nieudacznikiem”), dokładnie zdefiniuj to pojęcie. Sprawdź, czy tę samą definicję zastosował(a)byś wobec innych ludzi — <strong>definicja powinna być równa dla wszystkich</strong> i oparta na konkretach (operacjonalizacja).</p>
+        `
+      },
+      {
+        id: 't9',
+        num: 9,
+        cat: 'cat2',
+        title: 'Bilans zysków i strat',
+        desc: `
+          <p>Wypisz koszty i korzyści związane z utrzymywaniem swojego przekonania. Zaznacz najważniejsze punkty i oceń proporcję kosztów do korzyści. Co by się zmieniło, gdybyś wierzył(a) w to przekonanie mniej?</p>
+        `
+      },
+      {
+        id: 't10',
+        num: 10,
+        cat: 'cat2',
+        title: 'Analiza argumentów (za i przeciw)',
+        desc: `
+          <p>Zbadaj swoje przekonanie obiektywnie: zbierz wszystkie argumenty przemawiające <strong>za</strong> jego prawdziwością oraz wszystkie argumenty <strong>przeciw</strong> niemu, a następnie porównaj ich wagę procentową.</p>
+        `
+      },
+      {
+        id: 't11',
+        num: 11,
+        cat: 'cat2',
+        title: 'Analiza jakości argumentów (ława przysięgłych)',
+        desc: `
+          <p>Wyobraź sobie, że przedstawiasz swoje argumenty ławie przysięgłych jako dowody w sprawie. <strong>Uczucia są niezwykle ważne, ale nie stanowią dowodu.</strong> Sprawdź, czy Twoje argumenty są racjonalne i udokumentowane, czy zawierają zniekształcenia poznawcze.</p>
+        `
+      },
+      {
+        id: 't12',
+        num: 12,
+        cat: 'cat2',
+        title: 'Obrońca (proces sądowy)',
+        desc: `
+          <p>Wyobraź sobie proces sądowy, w którym prokurator (Twoje myśli automatyczne) bezlitośnie Cię atakuje. Teraz wciel się w rolę <strong>najlepszego obrońcy w mieście</strong> i odpowiedz na pytania w swojej obronie.</p>
+        `
+      },
+      {
+        id: 't13',
+        num: 13,
+        cat: 'cat2',
+        title: 'Odgrywanie ról — przeciwne strony myśli',
+        desc: `
+          <p>Przeprowadź dialog pomiędzy stroną myśli negatywnej a stroną racjonalną/pozytywną. W drugiej rundzie następuje <strong>zamiana ról</strong>, aby wzmocnić argumentację na rzecz zdrowego, realistycznego spojrzenia.</p>
+        `
+      },
+      {
+        id: 't14',
+        num: 14,
+        cat: 'cat2',
+        title: 'Odróżnianie zachowań od osób',
+        desc: `
+          <p>Częstym błędem w myśleniu jest utożsamianie pojedynczego zachowania z całą osobą: <strong>„Jestem nieudacznikiem”</strong> zamiast <strong>„Oblałem egzamin”</strong>; <strong>„Jestem głupi”</strong> zamiast <strong>„Zachowałem się nieprzemyślanie”</strong>.</p>
+        `
+      },
+      {
+        id: 't15',
+        num: 15,
+        cat: 'cat3',
+        title: 'Ocena założeń, zasad i norm (+ kwestionowanie powinności)',
+        desc: `
+          <p>Rozpoznaj swoje najczęściej stosowane zasady, nakazy, zakazy i stwierdzenia typu „muszę / powinienem”, które często prowadzą do poczucia winy i wstydu, a następnie zakwestionuj wybraną powinność.</p>
+        `
+      },
+      {
+        id: 't16',
+        num: 16,
+        cat: 'cat3',
+        title: 'Skala Postaw Dysfunkcjonalnych (DAS)',
+        desc: `
+          <p>Kwestionariusz 35 twierdzeń badający 7 obszarów systemu wartości: aprobatę, miłość, osiągnięcia, perfekcjonizm, „co mi się należy”, moc sprawczą i autonomię. Wyniki ujemne wskazują na obszary wrażliwości (postawy dysfunkcjonalne), a dodatnie na postawy adaptacyjne.</p>
+        `
+      },
+      {
+        id: 't17',
+        num: 17,
+        cat: 'cat3',
+        title: 'Odróżnianie postępów od perfekcji',
+        desc: `
+          <p>Perfekcja przypomina <strong>oddalającą się linię mety</strong> — im bliżej niej jesteś, tym dalej się przesuwa. Skup się na dążeniu do realnych postępów zamiast do nieosiągalnej doskonałości.</p>
+        `
+      },
+      {
+        id: 't18',
+        num: 18,
+        cat: 'cat3',
+        title: 'Konceptualizacja przypadku',
+        desc: `
+          <p>Diagram konceptualizacji pomaga zobaczyć powiązania między historią rozwoju, schematami kluczowymi, założeniami nieprzystosowawczymi, strategiami radzenia sobie a codziennymi myślami automatycznymi.</p>
+        `
+      },
+      {
+        id: 't19',
+        num: 19,
+        cat: 'cat3',
+        title: 'Podzielony tort',
+        desc: `
+          <p>Gdy dzieje się coś trudnego, samokrytycyzm podpowiada, że cała wina spada na Ciebie. Wypisz wszystkie możliwe przyczyny zdarzenia i rozdziel między nie 100% wpływu — zobacz, jaki kawałek tortu realnie należy do Ciebie.</p>
+        `
+      },
+      {
+        id: 't20',
+        num: 20,
+        cat: 'cat3',
+        title: 'Widok z balkonu',
+        desc: `
+          <p>Często patrzymy na świat wyłącznie z własnego punktu widzenia, zabarwionego silną emocją. Wyobraź sobie, że wychodzisz poza bieżącą sytuację i spoglądasz na nią spokojnie z góry — <strong>z balkonu</strong>.</p>
+        `
+      },
+      {
+        id: 't21',
+        num: 21,
+        cat: 'cat4',
+        title: 'Myśli automatyczne podczas napadu paniki',
+        desc: `
+          <p>Kiedy zaczynasz odczuwać lęk, przeczytaj poniższą listę i zaznacz <strong>3 najczęściej przychodzące i najbardziej uporczywe myśli</strong> (klikaj kolejno, aby przypisać rangi 1, 2 i 3).</p>
+        `
+      },
+      {
+        id: 't22',
+        num: 22,
+        cat: 'cat4',
+        title: 'Tabela napadów paniki',
+        desc: `
+          <p>Systematyczny zapis sytuacji lękowych, poziomu lęku przed i w trakcie zdarzenia, myśli katastroficznych, doznań z ciała oraz realistycznej odpowiedzi i podjętych działań.</p>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // STAN APLIKACJI I ZARZĄDZANIE LOCALSTORAGE
+    // =========================================================================
+
+    let activeTechId = localStorage.getItem('cbt_active_tech') || 't1';
+    if (!TECHNIQUES.some(t => t.id === activeTechId)) activeTechId = 't1';
+    let showDescription = true;
+    let searchQuery = '';
+
+    function getStorageKey(techId) {
+      return `cbt_tech_data_${techId}`;
+    }
+
+    function getDefaultData(techId) {
+      switch (techId) {
+        case 't1':
+          return { rows: [{ thought: '', feeling: '' }, { thought: '', feeling: '' }, { thought: '', feeling: '' }] };
+        case 't2':
+          return { rows: [{ neg: '', facts: '' }, { neg: '', facts: '' }, { neg: '', facts: '' }] };
+        case 't3':
+          return { rows: [{ event: '', thought: '', belief: 50, emotion: '', intensity: 50 }, { event: '', thought: '', belief: 50, emotion: '', intensity: 50 }] };
+        case 't4':
+          return {
+            beliefText: '',
+            hours: HOURS_LIST.map(h => ({ time: h, activity: '', belief: '' }))
+          };
+        case 't5':
+          return {
+            showList: false,
+            rows: [{ thought: '', distortions: [] }, { thought: '', distortions: [] }]
+          };
+        case 't6':
+          return {
+            event: '',
+            initialThought: '',
+            steps: [
+              { text: '', prob: 50 },
+              { text: '', prob: 50 },
+              { text: '', prob: 50 }
+            ],
+            uncertaintyReflection: ''
+          };
+        case 't7':
+          return { rows: [{ emotion: '', thoughts: '', belief: 50 }, { emotion: '', thoughts: '', belief: 50 }] };
+        case 't8':
+          return {
+            autoThought: '',
+            rows: [{ term: '', def: '', problems: '' }, { term: '', def: '', problems: '' }],
+            conclusions: ''
+          };
+        case 't9':
+          return {
+            belief: '',
+            costs: [{ text: '', important: false }, { text: '', important: false }],
+            benefits: [{ text: '', important: false }, { text: '', important: false }],
+            costsPct: 50,
+            conclusions: ''
+          };
+        case 't10':
+          return {
+            belief: '',
+            pros: ['', '', ''],
+            cons: ['', '', ''],
+            proPct: 50,
+            conPct: 50,
+            conclusions: ''
+          };
+        case 't11':
+          return {
+            autoThought: '',
+            rows: [{ arg: '', flaw: '' }, { arg: '', flaw: '' }, { arg: '', flaw: '' }]
+          };
+        case 't12':
+          return {
+            accusation: '',
+            answers: DEFENSE_QUESTIONS.map(() => ''),
+            closingStatement: ''
+          };
+        case 't13':
+          return {
+            round1: [{ neg: '', pos: '' }, { neg: '', pos: '' }],
+            round2: [{ pos: '', neg: '' }, { pos: '', neg: '' }]
+          };
+        case 't14':
+          return {
+            rows: [{ label: '', behavior: '', reframe: '' }, { label: '', behavior: '', reframe: '' }]
+          };
+        case 't15':
+          return {
+            assumptions: DEFAULT_ASSUMPTIONS.map(text => ({ text, belief: 0, custom: false })),
+            shouldStatement: '',
+            shouldAnswers: SHOULD_QUESTIONS.map(() => '')
+          };
+        case 't16':
+          return {
+            answers: {} // { index: -2 | -1 | 0 | 1 | 2 }
+          };
+        case 't17':
+          return {
+            rows: [{ critique: '', action: '' }, { critique: '', action: '' }, { critique: '', action: '' }],
+            whyProgress: ''
+          };
+        case 't18':
+          return {
+            history: '',
+            selfSchema: '',
+            otherSchema: '',
+            assumptions: '',
+            conditionalBeliefs: '',
+            strategies: '',
+            autoThoughts: ''
+          };
+        case 't19':
+          return {
+            event: '',
+            causes: [
+              { name: 'Mój własny udział', pct: 30 },
+              { name: 'Okoliczności zewnętrzne', pct: 40 },
+              { name: 'Wpływ innych osób', pct: 30 }
+            ]
+          };
+        case 't20':
+          return {
+            rows: [{ current: '', balcony: '', benefits: '' }, { current: '', balcony: '', benefits: '' }]
+          };
+        case 't21':
+          return {
+            name: '',
+            date: new Date().toISOString().slice(0, 10),
+            ranked: [], // array of indices (max 3), order = rank 1, 2, 3
+            otherThoughts: ''
+          };
+        case 't22':
+          return {
+            patient: '',
+            rows: [{ datetime: '', anxietyBefore: 50, thoughts: '', physical: '', anxietyDuring: 50, response: '' }]
+          };
+        default:
+          return {};
+      }
+    }
+
+    function loadData(techId) {
+      try {
+        const raw = localStorage.getItem(getStorageKey(techId));
+        if (!raw) return getDefaultData(techId);
+        return JSON.parse(raw);
+      } catch (e) {
+        return getDefaultData(techId);
+      }
+    }
+
+    function saveData(techId, data) {
+      try {
+        localStorage.setItem(getStorageKey(techId), JSON.stringify(data));
+        updateSavedCounter();
+      } catch (e) {
+        console.error('Błąd zapisu localStorage:', e);
+      }
+    }
+
+    function hasSavedData(techId) {
+      return localStorage.getItem(getStorageKey(techId)) !== null;
+    }
+
+    function updateSavedCounter() {
+      const count = TECHNIQUES.filter(t => hasSavedData(t.id)).length;
+      const badge = document.getElementById('savedCountBadge');
+      if (badge) badge.textContent = `${count}/22 zapisanych`;
+    }
+
+    // =========================================================================
+    // NARZĘDZIA POMOCNICZE UI
+    // =========================================================================
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'bg-mint-dark text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2';
+      el.innerHTML = `<svg class="w-4 h-4 text-mint-soft" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>${escapeHtml(msg)}</span>`;
+      container.innerHTML = '';
+      container.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove('opacity-0', 'translate-y-2');
+      });
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2200);
+    }
+
+    // Auto-rozszerzanie textarea oraz synchronizacja lustra do druku
+    function initAutoGrow(root = document) {
+      const areas = root.querySelectorAll('textarea.auto-grow');
+      areas.forEach(ta => {
+        const sync = () => {
+          ta.style.height = 'auto';
+          ta.style.height = Math.max(44, ta.scrollHeight) + 'px';
+          const mirror = ta.nextElementSibling;
+          if (mirror && mirror.classList.contains('print-textarea-mirror')) {
+            mirror.textContent = ta.value || '—';
+          }
+        };
+        ta.addEventListener('input', sync);
+        sync();
+      });
+    }
+
+    function renderAutoTextarea(value, placeholder, attrs = '') {
+      return `
+        <textarea class="auto-grow w-full px-3 py-2 text-sm bg-white border border-mint-border rounded-xl focus:outline-none focus:ring-2 focus:ring-mint-dark/20 focus:border-mint-dark transition placeholder:text-mint-muted/50" placeholder="${escapeHtml(placeholder)}" ${attrs}>${escapeHtml(value)}</textarea>
+        <div class="print-textarea-mirror print-only text-sm">${escapeHtml(value || '—')}</div>
+      `;
+    }
+
+    function renderSliderWithPrint(value, attrs = '', suffix = '%') {
+      const val = Number(value) || 0;
+      return `
+        <div class="flex items-center gap-3">
+          <input type="range" min="0" max="100" value="${val}" class="flex-1" ${attrs} />
+          <span class="slider-val text-xs font-semibold text-mint-dark bg-mint-soft px-2 py-1 rounded-lg min-w-[46px] text-center">${val}${suffix}</span>
+        </div>
+        <div class="print-only mt-1">
+          <div class="w-full h-2 bg-mint-soft rounded-full overflow-hidden border border-mint-border">
+            <div class="h-full bg-mint-dark" style="width:${val}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDEROWANIE SIDEBARA
+    // =========================================================================
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebarNav');
+      const q = searchQuery.trim().toLowerCase();
+      let html = '';
+
+      CATEGORIES.forEach(cat => {
+        const items = TECHNIQUES.filter(t => t.cat === cat.id && (!q || t.title.toLowerCase().includes(q) || String(t.num) === q));
+        if (items.length === 0) return;
+
+        html += `
+          <div>
+            <div class="px-2.5 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-mint-muted">${escapeHtml(cat.name)}</div>
+            <div class="space-y-1">
+              ${items.map(t => {
+                const isActive = t.id === activeTechId;
+                const saved = hasSavedData(t.id);
+                return `
+                  <button type="button" data-tech-id="${t.id}" class="tech-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs sm:text-[13px] transition flex items-start gap-2.5 ${isActive ? 'bg-mint-dark text-white font-semibold shadow-sm' : 'text-mint-ink hover:bg-mint-soft/80 font-medium'}">
+                    <span class="shrink-0 w-5 h-5 rounded-md text-[11px] flex items-center justify-center mt-0.5 ${isActive ? 'bg-white/20 text-white' : 'bg-mint-soft text-mint-dark'}">${t.num}</span>
+                    <span class="flex-1 leading-snug">${escapeHtml(t.title)}</span>
+                    ${saved ? `<span class="shrink-0 w-1.5 h-1.5 rounded-full mt-2 ${isActive ? 'bg-mint-soft' : 'bg-mint-accent'}" title="Zapisane dane"></span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = `<div class="text-center py-8 text-xs text-mint-muted">Nie znaleziono techniki dla „${escapeHtml(searchQuery)}”.</div>`;
+      }
+
+      nav.innerHTML = html;
+      nav.querySelectorAll('.tech-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectTechnique(btn.dataset.techId);
+          closeMobileSidebar();
+        });
+      });
+      updateSavedCounter();
+    }
+
+    function selectTechnique(techId) {
+      activeTechId = techId;
+      localStorage.setItem('cbt_active_tech', techId);
+      renderSidebar();
+      renderActiveSheet();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // RENDEROWANIE AKTYWNEGO ARKUSZA
+    // =========================================================================
+
+    function renderActiveSheet() {
+      const tech = TECHNIQUES.find(t => t.id === activeTechId);
+      const cat = CATEGORIES.find(c => c.id === tech.cat);
+      const data = loadData(activeTechId);
+
+      document.getElementById('sheetCategory').textContent = cat.name;
+      document.getElementById('sheetTitle').textContent = `${tech.num}. ${tech.title}`;
+      document.getElementById('mobileCurrentTitle').textContent = `${tech.num}. ${tech.title}`;
+      document.title = `${tech.title} — Techniki Terapii Poznawczej`;
+
+      const descBox = document.getElementById('sheetDescriptionBox');
+      descBox.innerHTML = tech.desc;
+      descBox.classList.toggle('hidden', !showDescription);
+      document.getElementById('toggleDescLabel').textContent = showDescription ? 'Ukryj opis' : 'Pokaż opis';
+
+      const content = document.getElementById('sheetContent');
+      content.innerHTML = '';
+
+      // Wywołanie dedykowanego renderera dla danej techniki
+      const renderers = {
+        t1: renderT1, t2: renderT2, t3: renderT3, t4: renderT4, t5: renderT5,
+        t6: renderT6, t7: renderT7, t8: renderT8, t9: renderT9, t10: renderT10,
+        t11: renderT11, t12: renderT12, t13: renderT13, t14: renderT14, t15: renderT15,
+        t16: renderT16, t17: renderT17, t18: renderT18, t19: renderT19, t20: renderT20,
+        t21: renderT21, t22: renderT22
+      };
+
+      if (renderers[tech.id]) {
+        renderers[tech.id](content, data);
+      }
+
+      initAutoGrow(content);
+      document.getElementById('printDateFooter').textContent = `Data wydruku: ${new Date().toLocaleDateString('pl-PL')}`;
+    }
+
+    // Pomocnik do prostych tabel dwukolumnowych (t1, t2, t11)
+    function renderSimple2ColTable(container, data, techId, col1Label, col2Label, key1, key2, ph1, ph2, extraHeaderHtml = '') {
+      const save = () => saveData(techId, data);
+
+      const render = () => {
+        container.innerHTML = `
+          ${extraHeaderHtml}
+          <div class="overflow-x-auto rounded-xl border border-mint-border">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-mint-soft/70 border-b border-mint-border text-xs font-semibold text-mint-dark uppercase tracking-wider">
+                  <th class="p-3.5 w-1/2">${escapeHtml(col1Label)}</th>
+                  <th class="p-3.5 w-1/2">${escapeHtml(col2Label)}</th>
+                  <th class="no-print p-3.5 w-10"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-mint-border/70">
+                ${data.rows.map((row, i) => `
+                  <tr class="align-top hover:bg-mint-bg/40 transition">
+                    <td class="p-2.5">${renderAutoTextarea(row[key1], ph1, `data-row="${i}" data-key="${key1}"`)}</td>
+                    <td class="p-2.5">${renderAutoTextarea(row[key2], ph2, `data-row="${i}" data-key="${key2}"`)}</td>
+                    <td class="no-print p-2.5 pt-3.5 text-center">
+                      ${data.rows.length > 1 ? `<button type="button" data-del="${i}" class="text-mint-muted hover:text-red-600 p-1 rounded-lg transition" title="Usuń wiersz">✕</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" id="addRowBtn" class="no-print px-4 py-2 text-sm font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj wiersz</button>
+        `;
+
+        container.querySelectorAll('textarea[data-row]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data.rows[ta.dataset.row][ta.dataset.key] = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.rows.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#addRowBtn').addEventListener('click', () => {
+          data.rows.push({ [key1]: '', [key2]: '' });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+      };
+
+      render();
+    }
+
+    // 1. Jak myśli wpływają na uczucia
+    function renderT1(container, data) {
+      renderSimple2ColTable(
+        container, data, 't1',
+        'Myśl: Myślę, że…', 'Uczucie: Więc czuję…',
+        'thought', 'feeling',
+        'np. Nikomu na mnie nie zależy…', 'np. Samotność, smutek, odrzucenie…'
+      );
+    }
+
+    // 2. Odróżnianie myśli od faktów
+    function renderT2(container, data) {
+      renderSimple2ColTable(
+        container, data, 't2',
+        'Negatywna myśl', 'Inne rzeczywiste możliwości i fakty',
+        'neg', 'facts',
+        'np. Na pewno obleję ten egzamin…', 'np. Zdałem poprzednie testy, mam jeszcze 4 dni na naukę…'
+      );
+    }
+
+    // 3. Ocena nasilenia emocji i wiary w trafność myśli
+    function renderT3(container, data) {
+      const save = () => saveData('t3', data);
+      const render = () => {
+        container.innerHTML = `
+          <div class="overflow-x-auto rounded-xl border border-mint-border">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-mint-soft/70 border-b border-mint-border text-xs font-semibold text-mint-dark uppercase tracking-wider">
+                  <th class="p-3.5 w-[28%]">Zdarzenie, sytuacja</th>
+                  <th class="p-3.5 w-[36%]">Negatywna myśl i wiara (0–100)</th>
+                  <th class="p-3.5 w-[32%]">Emocja i nasilenie (0–100)</th>
+                  <th class="no-print p-3.5 w-10"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-mint-border/70">
+                ${data.rows.map((r, i) => `
+                  <tr class="align-top">
+                    <td class="p-2.5">${renderAutoTextarea(r.event, 'Opisz sytuację…', `data-i="${i}" data-k="event"`)}</td>
+                    <td class="p-2.5 space-y-2">
+                      ${renderAutoTextarea(r.thought, 'Negatywna myśl…', `data-i="${i}" data-k="thought"`)}
+                      <div class="pt-1">
+                        <div class="text-[11px] text-mint-muted mb-1">Wiara w trafność myśli:</div>
+                        ${renderSliderWithPrint(r.belief, `data-slider="${i}" data-k="belief"`, '%')}
+                      </div>
+                    </td>
+                    <td class="p-2.5 space-y-2">
+                      ${renderAutoTextarea(r.emotion, 'Nazwa emocji (np. lęk, smutek)…', `data-i="${i}" data-k="emotion"`)}
+                      <div class="pt-1">
+                        <div class="text-[11px] text-mint-muted mb-1">Nasilenie emocji:</div>
+                        ${renderSliderWithPrint(r.intensity, `data-slider="${i}" data-k="intensity"`, '%')}
+                      </div>
+                    </td>
+                    <td class="no-print p-2.5 pt-3.5 text-center">
+                      ${data.rows.length > 1 ? `<button type="button" data-del="${i}" class="text-mint-muted hover:text-red-600 p-1">✕</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" id="addRowBtn" class="no-print px-4 py-2 text-sm font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj sytuację</button>
+        `;
+
+        container.querySelectorAll('textarea[data-i]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data.rows[ta.dataset.i][ta.dataset.k] = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('input[data-slider]').forEach(sl => {
+          sl.addEventListener('input', () => {
+            const val = Number(sl.value);
+            data.rows[sl.dataset.slider][sl.dataset.k] = val;
+            sl.nextElementSibling.textContent = `${val}%`;
+            const bar = sl.parentElement.nextElementSibling?.querySelector('.bg-mint-dark');
+            if (bar) bar.style.width = `${val}%`;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.rows.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#addRowBtn').addEventListener('click', () => {
+          data.rows.push({ event: '', thought: '', belief: 50, emotion: '', intensity: 50 });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+      };
+      render();
+    }
+
+    // 4. Analiza zmienności przekonania (z wykresem liniowym SVG)
+    function renderT4(container, data) {
+      const save = () => saveData('t4', data);
+
+      function buildLineChartSVG() {
+        const w = 720, h = 210, padL = 38, padR = 16, padT = 18, padB = 34;
+        const innerW = w - padL - padR;
+        const innerH = h - padT - padB;
+        const pts = [];
+
+        data.hours.forEach((item, idx) => {
+          if (item.belief !== '' && item.belief !== null && !isNaN(Number(item.belief))) {
+            const x = padL + (idx / (data.hours.length - 1)) * innerW;
+            const y = padT + innerH - (Math.max(0, Math.min(100, Number(item.belief))) / 100) * innerH;
+            pts.push({ x, y, val: Number(item.belief), time: item.time });
+          }
+        });
+
+        const gridLines = [0, 25, 50, 75, 100].map(v => {
+          const y = padT + innerH - (v / 100) * innerH;
+          return `
+            <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E6F2EE" stroke-width="1" />
+            <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#4B635B">${v}</text>
+          `;
+        }).join('');
+
+        const xLabels = data.hours.map((item, idx) => {
+          if (idx % 2 !== 0 && idx !== data.hours.length - 1) return '';
+          const x = padL + (idx / (data.hours.length - 1)) * innerW;
+          return `<text x="${x}" y="${h - 10}" text-anchor="middle" font-size="10" fill="#4B635B">${item.time}</text>`;
+        }).join('');
+
+        const polyline = pts.length > 1
+          ? `<polyline fill="none" stroke="#1B5E4B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(p => `${p.x},${p.y}`).join(' ')}" />`
+          : '';
+
+        const area = pts.length > 1
+          ? `<polygon fill="#1B5E4B" fill-opacity="0.08" points="${pts[0].x},${padT + innerH} ${pts.map(p => `${p.x},${p.y}`).join(' ')} ${pts[pts.length - 1].x},${padT + innerH}" />`
+          : '';
+
+        const dots = pts.map(p => `
+          <circle cx="${p.x}" cy="${p.y}" r="4" fill="#FFFFFF" stroke="#1B5E4B" stroke-width="2.2" />
+          <title>${p.time}: ${p.val}%</title>
+        `).join('');
+
+        const emptyMsg = pts.length === 0
+          ? `<text x="${w / 2}" y="${h / 2}" text-anchor="middle" font-size="12" fill="#4B635B">Wpisz wartości wiary (0–100) w tabeli poniżej, aby zobaczyć wykres zmienności</text>`
+          : '';
+
+        return `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block">
+            ${gridLines}
+            ${xLabels}
+            ${area}
+            ${polyline}
+            ${dots}
+            ${emptyMsg}
+          </svg>
+        `;
+      }
+
+      container.innerHTML = `
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Negatywne przekonanie</label>
+          ${renderAutoTextarea(data.beliefText, 'Wpisz przekonanie, którego zmienność obserwujesz…', 'id="t4BeliefText"')}
+        </div>
+
+        <div class="avoid-break p-4 rounded-2xl bg-mint-bg/60 border border-mint-border">
+          <div class="text-xs font-semibold uppercase tracking-wider text-mint-dark mb-2">Wykres zmienności wiary w ciągu dnia (0–100)</div>
+          <div id="t4ChartBox">${buildLineChartSVG()}</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${[0, 10].map(startIdx => `
+            <div class="rounded-xl border border-mint-border overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-mint-soft/70 border-b border-mint-border text-xs font-semibold text-mint-dark uppercase">
+                    <th class="p-2.5 w-16">Czas</th>
+                    <th class="p-2.5">Zajęcie</th>
+                    <th class="p-2.5 w-24 text-center">Wiara (0–100)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-mint-border/60">
+                  ${data.hours.slice(startIdx, startIdx + 10).map((item, offset) => {
+                    const idx = startIdx + offset;
+                    return `
+                      <tr>
+                        <td class="p-2 text-xs font-semibold text-mint-dark">${item.time}</td>
+                        <td class="p-1.5">
+                          <input type="text" data-h-act="${idx}" value="${escapeHtml(item.activity)}" placeholder="Co robiłem/am?" class="w-full px-2.5 py-1.5 text-xs bg-white border border-mint-border/80 rounded-lg focus:outline-none focus:border-mint-dark" />
+                        </td>
+                        <td class="p-1.5">
+                          <input type="number" min="0" max="100" data-h-bel="${idx}" value="${escapeHtml(item.belief)}" placeholder="—" class="w-full px-2 py-1.5 text-xs text-center font-semibold text-mint-dark bg-white border border-mint-border/80 rounded-lg focus:outline-none focus:border-mint-dark" />
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      container.querySelector('#t4BeliefText').addEventListener('input', e => {
+        data.beliefText = e.target.value;
+        save();
+      });
+
+      container.querySelectorAll('input[data-h-act]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          data.hours[inp.dataset.hAct].activity = inp.value;
+          save();
+        });
+      });
+
+      container.querySelectorAll('input[data-h-bel]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          let v = inp.value;
+          if (v !== '') {
+            v = Math.max(0, Math.min(100, Number(v)));
+          }
+          data.hours[inp.dataset.hBel].belief = v;
+          save();
+          container.querySelector('#t4ChartBox').innerHTML = buildLineChartSVG();
+        });
+      });
+    }
+
+    // 5. Klasyfikowanie zniekształceń w myśleniu
+    function renderT5(container, data) {
+      const save = () => saveData('t5', data);
+
+      const render = () => {
+        container.innerHTML = `
+          <div class="no-print rounded-2xl border border-mint-border bg-mint-bg/50 overflow-hidden">
+            <button type="button" id="toggleDistListBtn" class="w-full px-4 py-3 flex items-center justify-between text-left text-sm font-semibold text-mint-dark hover:bg-mint-soft/60 transition">
+              <span>Pełny wykaz 18 zniekształceń poznawczych (ściągawka)</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-white border border-mint-border">${data.showList ? 'Zwiń' : 'Rozwiń'}</span>
+            </button>
+            ${data.showList ? `
+              <div class="p-4 pt-2 border-t border-mint-border grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto">
+                ${DISTORTIONS_LIST.map(d => `
+                  <div class="p-3 rounded-xl bg-white border border-mint-border/80 text-xs">
+                    <div class="font-bold text-mint-dark mb-1">${d.id}. ${escapeHtml(d.name)}</div>
+                    <div class="text-mint-muted leading-relaxed">${escapeHtml(d.desc)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="space-y-4">
+            ${data.rows.map((row, idx) => `
+              <div class="avoid-break p-4 rounded-2xl border border-mint-border bg-white space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex-1">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Myśl automatyczna #${idx + 1}</label>
+                    ${renderAutoTextarea(row.thought, 'Wpisz myśl automatyczną do sklasyfikowania…', `data-t5-thought="${idx}"`)}
+                  </div>
+                  ${data.rows.length > 1 ? `<button type="button" data-del="${idx}" class="no-print mt-6 text-mint-muted hover:text-red-600 p-1.5 rounded-lg">✕</button>` : ''}
+                </div>
+
+                <div>
+                  <div class="text-xs font-semibold text-mint-muted mb-2">Wybrane zniekształcenia poznawcze:</div>
+                  <div class="no-print flex flex-wrap gap-1.5">
+                    ${DISTORTIONS_LIST.map(d => {
+                      const active = row.distortions.includes(d.id);
+                      return `
+                        <button type="button" data-row="${idx}" data-dist="${d.id}" title="${escapeHtml(d.desc)}"
+                          class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${active ? 'bg-mint-dark text-white border-mint-dark' : 'bg-mint-bg text-mint-ink border-mint-border hover:bg-mint-soft'}">
+                          ${d.id}. ${escapeHtml(d.name)}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  <div class="print-only text-xs text-mint-ink">
+                    ${row.distortions.length
+                      ? row.distortions.map(id => {
+                          const found = DISTORTIONS_LIST.find(x => x.id === id);
+                          return found ? `<span class="inline-block mr-2 mb-1 px-2 py-0.5 rounded bg-mint-soft border border-mint-border font-medium">${found.id}. ${escapeHtml(found.name)}</span>` : '';
+                        }).join('')
+                      : '<span class="text-mint-muted">Nie wybrano zniekształceń</span>'}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <button type="button" id="addRowBtn" class="no-print px-4 py-2 text-sm font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj kolejną myśl</button>
+        `;
+
+        container.querySelector('#toggleDistListBtn').addEventListener('click', () => {
+          data.showList = !data.showList;
+          save();
+          render();
+          initAutoGrow(container);
+        });
+
+        container.querySelectorAll('textarea[data-t5-thought]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data.rows[ta.dataset.t5Thought].thought = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-dist]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rIdx = Number(btn.dataset.row);
+            const dId = Number(btn.dataset.dist);
+            const arr = data.rows[rIdx].distortions;
+            const pos = arr.indexOf(dId);
+            if (pos >= 0) arr.splice(pos, 1);
+            else arr.push(dId);
+            arr.sort((a, b) => a - b);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.rows.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#addRowBtn').addEventListener('click', () => {
+          data.rows.push({ thought: '', distortions: [] });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+      };
+
+      render();
+    }
+
+    // 6. Strzałka w dół i prawdopodobieństwo sekwencji
+    function renderT6(container, data) {
+      const save = () => saveData('t6', data);
+
+      function calcCombinedProb() {
+        if (!data.steps.length) return 0;
+        const prod = data.steps.reduce((acc, s) => acc * ((Number(s.prob) || 0) / 100), 1);
+        const pct = prod * 100;
+        return pct < 0.1 && pct > 0 ? pct.toFixed(2) : pct.toFixed(1).replace(/\.0$/, '');
+      }
+
+      const render = () => {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Zdarzenie</label>
+              ${renderAutoTextarea(data.event, 'np. Spotkanie towarzyskie…', 'id="t6Event"')}
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Myśl początkowa</label>
+              ${renderAutoTextarea(data.initialThought, 'np. Jeśli się do niej odezwę, to się jej nie spodobam…', 'id="t6Init"')}
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            ${data.steps.map((step, i) => `
+              <div class="flex flex-col items-center">
+                <div class="text-mint-accent text-xl leading-none my-1">↓</div>
+                <div class="avoid-break w-full p-4 rounded-2xl border border-mint-border bg-mint-bg/40 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-mint-dark">Krok ${i + 1}: Byłoby mi źle, ponieważ z tego powodu myślał(a)bym, że…</span>
+                    ${data.steps.length > 1 ? `<button type="button" data-del="${i}" class="no-print text-xs text-mint-muted hover:text-red-600 px-1.5">Usuń</button>` : ''}
+                  </div>
+                  ${renderAutoTextarea(step.text, 'Wpisz głębszy wniosek lub obawę…', `data-step-text="${i}"`)}
+                  <div class="pt-1">
+                    <div class="text-[11px] text-mint-muted mb-1">Prawdopodobieństwo, że ten krok jest prawdą / się wydarzy (0–100%):</div>
+                    ${renderSliderWithPrint(step.prob, `data-step-prob="${i}"`, '%')}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <button type="button" id="addStepBtn" class="no-print px-4 py-2 text-sm font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj kolejny krok w dół</button>
+            <div class="px-4 py-3 rounded-2xl bg-mint-dark text-white flex items-center gap-3 shadow-sm">
+              <span class="text-xs opacity-90">Łączne prawdopodobieństwo całej sekwencji:</span>
+              <span id="combinedProbVal" class="text-lg font-bold">${calcCombinedProb()}%</span>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Refleksja: zyski i straty z potrzeby absolutnej pewności / tolerancja niepewności</label>
+            ${renderAutoTextarea(data.uncertaintyReflection, 'Jakie są zyski i straty z potrzeby 100% pewności? Dlaczego mogę tolerować niepewność?', 'id="t6Refl"')}
+          </div>
+        `;
+
+        container.querySelector('#t6Event').addEventListener('input', e => { data.event = e.target.value; save(); });
+        container.querySelector('#t6Init').addEventListener('input', e => { data.initialThought = e.target.value; save(); });
+        container.querySelector('#t6Refl').addEventListener('input', e => { data.uncertaintyReflection = e.target.value; save(); });
+
+        container.querySelectorAll('textarea[data-step-text]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data.steps[ta.dataset.stepText].text = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('input[data-step-prob]').forEach(sl => {
+          sl.addEventListener('input', () => {
+            const val = Number(sl.value);
+            data.steps[sl.dataset.stepProb].prob = val;
+            sl.nextElementSibling.textContent = `${val}%`;
+            const bar = sl.parentElement.nextElementSibling?.querySelector('.bg-mint-dark');
+            if (bar) bar.style.width = `${val}%`;
+            container.querySelector('#combinedProbVal').textContent = `${calcCombinedProb()}%`;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.steps.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#addStepBtn').addEventListener('click', () => {
+          data.steps.push({ text: '', prob: 50 });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+      };
+
+      render();
+    }
+
+    // 7. Odgadywanie negatywnej myśli
+    function renderT7(container, data) {
+      const save = () => saveData('t7', data);
+      const render = () => {
+        container.innerHTML = `
+          <div class="overflow-x-auto rounded-xl border border-mint-border">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-mint-soft/70 border-b border-mint-border text-xs font-semibold text-mint-dark uppercase">
+                  <th class="p-3.5 w-[26%]">Emocje</th>
+                  <th class="p-3.5 w-[44%]">Możliwe negatywne myśli</th>
+                  <th class="p-3.5 w-[26%]">Przekonanie o słuszności (0–100%)</th>
+                  <th class="no-print p-3.5 w-10"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-mint-border/70">
+                ${data.rows.map((r, i) => `
+                  <tr class="align-top">
+                    <td class="p-2.5">${renderAutoTextarea(r.emotion, 'np. silny niepokój, złość…', `data-i="${i}" data-k="emotion"`)}</td>
+                    <td class="p-2.5">${renderAutoTextarea(r.thoughts, 'Co mogę teraz do siebie mówić?', `data-i="${i}" data-k="thoughts"`)}</td>
+                    <td class="p-2.5 pt-4">${renderSliderWithPrint(r.belief, `data-sl="${i}"`, '%')}</td>
+                    <td class="no-print p-2.5 pt-3.5 text-center">
+                      ${data.rows.length > 1 ? `<button type="button" data-del="${i}" class="text-mint-muted hover:text-red-600 p-1">✕</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" id="addRowBtn" class="no-print px-4 py-2 text-sm font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj wiersz</button>
+        `;
+
+        container.querySelectorAll('textarea[data-i]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data.rows[ta.dataset.i][ta.dataset.k] = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('input[data-sl]').forEach(sl => {
+          sl.addEventListener('input', () => {
+            const val = Number(sl.value);
+            data.rows[sl.dataset.sl].belief = val;
+            sl.nextElementSibling.textContent = `${val}%`;
+            const bar = sl.parentElement.nextElementSibling?.querySelector('.bg-mint-dark');
+            if (bar) bar.style.width = `${val}%`;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.rows.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#addRowBtn').addEventListener('click', () => {
+          data.rows.push({ emotion: '', thoughts: '', belief: 50 });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+      };
+      render();
+    }
+
+    // 8. Definiowanie pojęć (technika semantyczna)
+    function renderT8(container, data) {
+      const save = () => saveData('t8', data);
+      const render = () => {
+        container.innerHTML = `
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Myśl automatyczna</label>
+            ${renderAutoTextarea(data.autoThought, 'np. Jestem nieudacznikiem…', 'id="t8Auto"')}
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-mint-border">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-mint-soft/70 border-b border-mint-border text-xs font-semibold text-mint-dark uppercase">
+                  <th class="p-3.5 w-[24%]">Pojęcie</th>
+                  <th class="p-3.5 w-[38%]">Definicja</th>
+                  <th class="p-3.5 w-[34%]">Problematyczne aspekty mojej definicji</th>
+                  <th class="no-print p-3.5 w-10"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-mint-border/70">
+                ${data.rows.map((r, i) => `
+                  <tr class="align-top">
+                    <td class="p-2.5">${renderAutoTextarea(r.term, 'np. nieudacznik', `data-i="${i}" data-k="term"`)}</td>
+                    <td class="p-2.5">${renderAutoTextarea(r.def, 'Co to dokładnie oznacza?', `data-i="${i}" data-k="def"`)}</td>
+                    <td class="p-2.5">${renderAutoTextarea(r.problems, 'Czy dotyczy wszystkich? Czy jest sprawiedliwa?', `data-i="${i}" data-k="problems"`)}</td>
+                    <td class="no-print p-2.5 pt-3.5 text-center">
+                      ${data.rows.length > 1 ? `<button type="button" data-del="${i}" class="text-mint-muted hover:text-red-600 p-1">✕</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <button type="button" id="addRowBtn" class="no-print px-4 py-2 text-sm font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj pojęcie</button>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Wnioski</label>
+            ${renderAutoTextarea(data.conclusions, 'Jak brzmi bardziej precyzyjne i realistyczne określenie?', 'id="t8Conc"')}
+          </div>
+        `;
+
+        container.querySelector('#t8Auto').addEventListener('input', e => { data.autoThought = e.target.value; save(); });
+        container.querySelector('#t8Conc').addEventListener('input', e => { data.conclusions = e.target.value; save(); });
+
+        container.querySelectorAll('textarea[data-i]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data.rows[ta.dataset.i][ta.dataset.k] = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.rows.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#addRowBtn').addEventListener('click', () => {
+          data.rows.push({ term: '', def: '', problems: '' });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+      };
+      render();
+    }
+
+    // 9. Bilans zysków i strat
+    function renderT9(container, data) {
+      const save = () => saveData('t9', data);
+      const render = () => {
+        const costsPct = Number(data.costsPct) || 0;
+        const benPct = 100 - costsPct;
+        const diff = costsPct - benPct;
+
+        container.innerHTML = `
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Moje przekonanie</label>
+            ${renderAutoTextarea(data.belief, 'Wpisz przekonanie, którego zyski i straty analizujesz…', 'id="t9Belief"')}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${[
+              { key: 'costs', title: 'Koszty (straty)', ph: 'Jaki jest koszt tego przekonania?' },
+              { key: 'benefits', title: 'Korzyści (zyski)', ph: 'Jaka jest korzyść z tego przekonania?' }
+            ].map(col => `
+              <div class="p-4 rounded-2xl border border-mint-border bg-mint-bg/30 space-y-3">
+                <div class="text-sm font-bold text-mint-dark">${col.title}</div>
+                <div class="space-y-2">
+                  ${data[col.key].map((item, idx) => `
+                    <div class="flex items-start gap-2 ${item.important ? 'p-2 rounded-xl bg-mint-soft/70 border border-mint-accent/40' : ''}">
+                      <input type="checkbox" data-imp="${col.key}" data-idx="${idx}" ${item.important ? 'checked' : ''} title="Wyróżnij jako istotny punkt" class="mt-3 w-4 h-4 accent-[#1B5E4B] cursor-pointer shrink-0" />
+                      <div class="flex-1">${renderAutoTextarea(item.text, col.ph, `data-col="${col.key}" data-idx="${idx}"`)}</div>
+                      ${data[col.key].length > 1 ? `<button type="button" data-del="${col.key}" data-idx="${idx}" class="no-print mt-2.5 text-mint-muted hover:text-red-600 p-1">✕</button>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+                <button type="button" data-add="${col.key}" class="no-print text-xs font-semibold text-mint-dark hover:underline">+ Dodaj punkt</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="avoid-break p-4 rounded-2xl bg-mint-soft/50 border border-mint-border space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-mint-dark">
+              <span>Proporcja: Koszty <strong id="t9CostLbl">${costsPct}%</strong> vs Korzyści <strong id="t9BenLbl">${benPct}%</strong></span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-mint-border">Koszty − Korzyści = <strong id="t9DiffLbl">${diff > 0 ? '+' + diff : diff}%</strong></span>
+            </div>
+            <input type="range" id="t9RatioSlider" min="0" max="100" value="${costsPct}" class="w-full" />
+            <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-white border border-mint-border">
+              <div id="t9BarCost" class="bg-mint-dark h-full transition-all" style="width:${costsPct}%"></div>
+              <div id="t9BarBen" class="bg-mint-accent/35 h-full transition-all" style="width:${benPct}%"></div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Wnioski i przekonanie alternatywne</label>
+            ${renderAutoTextarea(data.conclusions, 'Jakie bardziej przystosowawcze przekonanie możesz przyjąć?', 'id="t9Conc"')}
+          </div>
+        `;
+
+        container.querySelector('#t9Belief').addEventListener('input', e => { data.belief = e.target.value; save(); });
+        container.querySelector('#t9Conc').addEventListener('input', e => { data.conclusions = e.target.value; save(); });
+
+        container.querySelectorAll('textarea[data-col]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data[ta.dataset.col][ta.dataset.idx].text = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('input[data-imp]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            data[cb.dataset.imp][cb.dataset.idx].important = cb.checked;
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelectorAll('button[data-add]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data[btn.dataset.add].push({ text: '', important: false });
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data[btn.dataset.del].splice(Number(btn.dataset.idx), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#t9RatioSlider').addEventListener('input', e => {
+          const c = Number(e.target.value);
+          const b = 100 - c;
+          const d = c - b;
+          data.costsPct = c;
+          container.querySelector('#t9CostLbl').textContent = `${c}%`;
+          container.querySelector('#t9BenLbl').textContent = `${b}%`;
+          container.querySelector('#t9DiffLbl').textContent = `${d > 0 ? '+' + d : d}%`;
+          container.querySelector('#t9BarCost').style.width = `${c}%`;
+          container.querySelector('#t9BarBen').style.width = `${b}%`;
+          save();
+        });
+      };
+      render();
+    }
+
+    // 10. Analiza argumentów (za i przeciw)
+    function renderT10(container, data) {
+      const save = () => saveData('t10', data);
+      const render = () => {
+        const diff = (Number(data.conPct) || 0) - (Number(data.proPct) || 0);
+        container.innerHTML = `
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Przekonanie</label>
+            ${renderAutoTextarea(data.belief, 'Wpisz przekonanie do zbadania…', 'id="t10Belief"')}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${[
+              { key: 'pros', title: 'Argumenty ZA…', ph: 'Dowód potwierdzający…' },
+              { key: 'cons', title: 'Argumenty PRZECIW…', ph: 'Dowód podważający…' }
+            ].map(col => `
+              <div class="p-4 rounded-2xl border border-mint-border bg-mint-bg/30 space-y-2.5">
+                <div class="text-sm font-bold text-mint-dark">${col.title}</div>
+                ${data[col.key].map((val, i) => `
+                  <div class="flex items-start gap-2">
+                    <div class="flex-1">${renderAutoTextarea(val, col.ph, `data-col="${col.key}" data-idx="${i}"`)}</div>
+                    ${data[col.key].length > 1 ? `<button type="button" data-del="${col.key}" data-idx="${i}" class="no-print mt-2.5 text-mint-muted hover:text-red-600 p-1">✕</button>` : ''}
+                  </div>
+                `).join('')}
+                <button type="button" data-add="${col.key}" class="no-print text-xs font-semibold text-mint-dark hover:underline">+ Dodaj argument</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="avoid-break p-4 rounded-2xl bg-mint-soft/50 border border-mint-border grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+            <div>
+              <div class="text-xs font-semibold text-mint-dark mb-1">Siła argumentów ZA (%)</div>
+              ${renderSliderWithPrint(data.proPct, 'id="t10ProSl"', '%')}
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-mint-dark mb-1">Siła argumentów PRZECIW (%)</div>
+              ${renderSliderWithPrint(data.conPct, 'id="t10ConSl"', '%')}
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-mint-border text-center">
+              <div class="text-[11px] text-mint-muted uppercase font-semibold">% Przeciw − % Za</div>
+              <div id="t10Diff" class="text-xl font-bold text-mint-dark">${diff > 0 ? '+' + diff : diff}%</div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Wnioski</label>
+            ${renderAutoTextarea(data.conclusions, 'Co wynika z powyższego zestawienia?', 'id="t10Conc"')}
+          </div>
+        `;
+
+        container.querySelector('#t10Belief').addEventListener('input', e => { data.belief = e.target.value; save(); });
+        container.querySelector('#t10Conc').addEventListener('input', e => { data.conclusions = e.target.value; save(); });
+
+        container.querySelectorAll('textarea[data-col]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data[ta.dataset.col][ta.dataset.idx] = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-add]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data[btn.dataset.add].push('');
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data[btn.dataset.del].splice(Number(btn.dataset.idx), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        const updateDiff = () => {
+          const d = (Number(data.conPct) || 0) - (Number(data.proPct) || 0);
+          container.querySelector('#t10Diff').textContent = `${d > 0 ? '+' + d : d}%`;
+        };
+
+        ['t10ProSl', 't10ConSl'].forEach(id => {
+          const sl = container.querySelector('#' + id);
+          sl.addEventListener('input', () => {
+            const val = Number(sl.value);
+            if (id === 't10ProSl') data.proPct = val;
+            else data.conPct = val;
+            sl.nextElementSibling.textContent = `${val}%`;
+            const bar = sl.parentElement.nextElementSibling?.querySelector('.bg-mint-dark');
+            if (bar) bar.style.width = `${val}%`;
+            updateDiff();
+            save();
+          });
+        });
+      };
+      render();
+    }
+
+    // 11. Analiza jakości argumentów (ława przysięgłych)
+    function renderT11(container, data) {
+      const save = () => saveData('t11', data);
+      const headerHtml = `
+        <div class="mb-4">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Myśl automatyczna do oceny</label>
+          ${renderAutoTextarea(data.autoThought, 'Wpisz myśl automatyczną…', 'id="t11Auto"')}
+        </div>
+      `;
+      renderSimple2ColTable(
+        container, data, 't11',
+        'Argument potwierdzający słuszność myśli', 'Dlaczego może być nieprzekonujący lub nieistotny?',
+        'arg', 'flaw',
+        'np. Czuję się jak nieudacznik…', 'np. Uczucie nie jest dowodem (uzasadnienie emocjonalne)…',
+        headerHtml
+      );
+      const bindAuto = () => {
+        const el = container.querySelector('#t11Auto');
+        if (el) el.addEventListener('input', e => { data.autoThought = e.target.value; save(); });
+      };
+      bindAuto();
+    }
+
+    // 12. Obrońca (proces sądowy)
+    function renderT12(container, data) {
+      const save = () => saveData('t12', data);
+      container.innerHTML = `
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Oskarżenie (myśl automatyczna prokuratora)</label>
+          ${renderAutoTextarea(data.accusation, 'O co oskarżają Cię Twoje myśli automatyczne?', 'id="t12Acc"')}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${DEFENSE_QUESTIONS.map((q, i) => `
+            <div class="avoid-break p-4 rounded-2xl border border-mint-border bg-mint-bg/35 space-y-2">
+              <label class="block text-xs font-bold text-mint-dark">${i + 1}. ${escapeHtml(q)}</label>
+              ${renderAutoTextarea(data.answers[i] || '', 'Odpowiedź obrońcy…', `data-q="${i}"`)}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="avoid-break p-4 rounded-2xl bg-mint-soft/50 border border-mint-border">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Mowa końcowa obrońcy</label>
+          ${renderAutoTextarea(data.closingStatement, 'Podsumuj obronę oskarżonego przed sądem…', 'id="t12Close"')}
+        </div>
+      `;
+
+      container.querySelector('#t12Acc').addEventListener('input', e => { data.accusation = e.target.value; save(); });
+      container.querySelector('#t12Close').addEventListener('input', e => { data.closingStatement = e.target.value; save(); });
+      container.querySelectorAll('textarea[data-q]').forEach(ta => {
+        ta.addEventListener('input', () => {
+          data.answers[ta.dataset.q] = ta.value;
+          save();
+        });
+      });
+    }
+
+    // 13. Odgrywanie ról — przeciwne strony myśli
+    function renderT13(container, data) {
+      const save = () => saveData('t13', data);
+      const render = () => {
+        const sections = [
+          { key: 'round1', title: 'Runda 1 — Argumentacja wyjściowa', c1: 'Negatywna myśl', c2: 'Pozytywna / racjonalna myśl', k1: 'neg', k2: 'pos' },
+          { key: 'round2', title: 'Runda 2 — Zamiana ról', c1: 'Pozytywna / racjonalna myśl', c2: 'Negatywna myśl', k1: 'pos', k2: 'neg' }
+        ];
+
+        container.innerHTML = sections.map(sec => `
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-mint-dark">${sec.title}</h3>
+            <div class="overflow-x-auto rounded-xl border border-mint-border">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-mint-soft/70 border-b border-mint-border text-xs font-semibold text-mint-dark uppercase">
+                    <th class="p-3 w-1/2">${sec.c1}</th>
+                    <th class="p-3 w-1/2">${sec.c2}</th>
+                    <th class="no-print p-3 w-10"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-mint-border/70">
+                  ${data[sec.key].map((r, i) => `
+                    <tr class="align-top">
+                      <td class="p-2.5">${renderAutoTextarea(r[sec.k1], sec.c1 + '…', `data-sec="${sec.key}" data-i="${i}" data-k="${sec.k1}"`)}</td>
+                      <td class="p-2.5">${renderAutoTextarea(r[sec.k2], sec.c2 + '…', `data-sec="${sec.key}" data-i="${i}" data-k="${sec.k2}"`)}</td>
+                      <td class="no-print p-2.5 pt-3.5 text-center">
+                        ${data[sec.key].length > 1 ? `<button type="button" data-del="${sec.key}" data-i="${i}" class="text-mint-muted hover:text-red-600 p-1">✕</button>` : ''}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <button type="button" data-add="${sec.key}" class="no-print px-3.5 py-1.5 text-xs font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj wymianę zdań</button>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('textarea[data-sec]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data[ta.dataset.sec][ta.dataset.i][ta.dataset.k] = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-add]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data[btn.dataset.add].push({ neg: '', pos: '' });
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data[btn.dataset.del].splice(Number(btn.dataset.i), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+      };
+      render();
+    }
+
+    // 14. Odróżnianie zachowań od osób
+    function renderT14(container, data) {
+      const save = () => saveData('t14', data);
+      const render = () => {
+        container.innerHTML = `
+          <div class="overflow-x-auto rounded-xl border border-mint-border">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-mint-soft/70 border-b border-mint-border text-xs font-semibold text-mint-dark uppercase">
+                  <th class="p-3.5 w-1/3">Ocena całej osoby (etykieta)</th>
+                  <th class="p-3.5 w-1/3">Konkretne zachowanie / fakt</th>
+                  <th class="p-3.5 w-1/3">Bardziej trafne, życzliwe sformułowanie</th>
+                  <th class="no-print p-3.5 w-10"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-mint-border/70">
+                ${data.rows.map((r, i) => `
+                  <tr class="align-top">
+                    <td class="p-2.5">${renderAutoTextarea(r.label, 'np. Jestem nieudacznikiem', `data-i="${i}" data-k="label"`)}</td>
+                    <td class="p-2.5">${renderAutoTextarea(r.behavior, 'np. Oblałem dzisiejszy egzamin', `data-i="${i}" data-k="behavior"`)}</td>
+                    <td class="p-2.5">${renderAutoTextarea(r.reframe, 'np. Ten egzamin mi nie poszedł, ale mogę się przygotować do poprawki', `data-i="${i}" data-k="reframe"`)}</td>
+                    <td class="no-print p-2.5 pt-3.5 text-center">
+                      ${data.rows.length > 1 ? `<button type="button" data-del="${i}" class="text-mint-muted hover:text-red-600 p-1">✕</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" id="addRowBtn" class="no-print px-4 py-2 text-sm font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj wiersz</button>
+        `;
+
+        container.querySelectorAll('textarea[data-i]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data.rows[ta.dataset.i][ta.dataset.k] = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.rows.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#addRowBtn').addEventListener('click', () => {
+          data.rows.push({ label: '', behavior: '', reframe: '' });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+      };
+      render();
+    }
+
+    // 15. Ocena założeń, zasad i norm (+ kwestionowanie powinności)
+    function renderT15(container, data) {
+      const save = () => saveData('t15', data);
+      const render = () => {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-mint-dark">Przykłady najczęstszych założeń i Twoje własne zasady</h3>
+            <div class="rounded-xl border border-mint-border overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-mint-soft/70 border-b border-mint-border text-xs font-semibold text-mint-dark uppercase">
+                    <th class="p-3 w-[65%]">Założenie / zasada / norma</th>
+                    <th class="p-3 w-[30%]">Wiara w przekonanie (0–100)</th>
+                    <th class="no-print p-3 w-10"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-mint-border/60">
+                  ${data.assumptions.map((item, i) => `
+                    <tr class="align-middle">
+                      <td class="p-2.5 text-sm">
+                        ${item.custom
+                          ? `<input type="text" data-custom-text="${i}" value="${escapeHtml(item.text)}" placeholder="Wpisz własne założenie…" class="w-full px-2.5 py-1.5 text-sm bg-white border border-mint-border rounded-lg focus:outline-none focus:border-mint-dark" />`
+                          : `<span class="text-mint-ink">${escapeHtml(item.text)}</span>`}
+                      </td>
+                      <td class="p-2.5">${renderSliderWithPrint(item.belief, `data-sl="${i}"`, '%')}</td>
+                      <td class="no-print p-2 text-center">
+                        ${item.custom ? `<button type="button" data-del="${i}" class="text-mint-muted hover:text-red-600 p-1">✕</button>` : ''}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <button type="button" id="addCustomAssumpBtn" class="no-print px-4 py-2 text-sm font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj własne założenie</button>
+          </div>
+
+          <div class="pt-4 border-t border-mint-border space-y-4">
+            <h3 class="text-sm font-bold text-mint-dark">Kwestionowanie stwierdzeń o powinności („muszę / powinienem”)</h3>
+            <div>
+              <label class="block text-xs font-semibold text-mint-muted mb-1">Wybrana zasada / powinność do zakwestionowania:</label>
+              ${renderAutoTextarea(data.shouldStatement, 'np. Zawsze muszę być perfekcyjny…', 'id="t15Should"')}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${SHOULD_QUESTIONS.map((q, i) => `
+                <div class="avoid-break p-3.5 rounded-xl border border-mint-border bg-mint-bg/35 space-y-2">
+                  <label class="block text-xs font-semibold text-mint-dark">${escapeHtml(q)}</label>
+                  ${renderAutoTextarea(data.shouldAnswers[i] || '', 'Twoja odpowiedź…', `data-sq="${i}"`)}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        container.querySelectorAll('input[data-sl]').forEach(sl => {
+          sl.addEventListener('input', () => {
+            const val = Number(sl.value);
+            data.assumptions[sl.dataset.sl].belief = val;
+            sl.nextElementSibling.textContent = `${val}%`;
+            const bar = sl.parentElement.nextElementSibling?.querySelector('.bg-mint-dark');
+            if (bar) bar.style.width = `${val}%`;
+            save();
+          });
+        });
+
+        container.querySelectorAll('input[data-custom-text]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            data.assumptions[inp.dataset.customText].text = inp.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.assumptions.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#addCustomAssumpBtn').addEventListener('click', () => {
+          data.assumptions.push({ text: '', belief: 50, custom: true });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+
+        container.querySelector('#t15Should').addEventListener('input', e => { data.shouldStatement = e.target.value; save(); });
+        container.querySelectorAll('textarea[data-sq]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data.shouldAnswers[ta.dataset.sq] = ta.value;
+            save();
+          });
+        });
+      };
+      render();
+    }
+
+    // 16. Skala Postaw Dysfunkcjonalnych (DAS — 35 pytań, 7 wymiarów)
+    function renderT16(container, data) {
+      const save = () => saveData('t16', data);
+      const scaleOpts = [
+        { val: -2, short: '1', label: 'Zdecydowanie się zgadzam (-2)' },
+        { val: -1, short: '2', label: 'Raczej się zgadzam (-1)' },
+        { val: 0, short: '3', label: 'Nie mam zdania (0)' },
+        { val: 1, short: '4', label: 'Raczej się nie zgadzam (+1)' },
+        { val: 2, short: '5', label: 'Zdecydowanie się nie zgadzam (+2)' }
+      ];
+
+      function renderScoresHtml() {
+        const answeredCount = Object.keys(data.answers).length;
+        return `
+          <div class="avoid-break p-5 rounded-2xl bg-mint-bg border border-mint-border space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-mint-dark">Wyniki w 7 wymiarach (skala od -10 do +10)</h3>
+              <span class="text-xs font-medium text-mint-muted">Odpowiedziano na ${answeredCount} / 35 pytań</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${DAS_DIMENSIONS.map(dim => {
+                let sum = 0;
+                let count = 0;
+                for (let i = dim.range[0]; i <= dim.range[1]; i++) {
+                  if (data.answers[i] !== undefined) {
+                    sum += Number(data.answers[i]);
+                    count++;
+                  }
+                }
+                const pct = ((sum + 10) / 20) * 100;
+                const badgeClass = sum < 0 ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-mint-soft text-mint-dark border-mint-border';
+                return `
+                  <div class="p-3 rounded-xl bg-white border border-mint-border/80 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold text-mint-ink">${dim.label} <span class="text-mint-muted font-normal">(pyt. ${dim.range[0] + 1}–${dim.range[1] + 1})</span></span>
+                      <span class="px-2 py-0.5 rounded-md border font-bold ${badgeClass}">${count > 0 ? (sum > 0 ? '+' + sum : sum) : '—'}</span>
+                    </div>
+                    <div class="relative h-2 bg-mint-bg rounded-full overflow-hidden border border-mint-border/60">
+                      <div class="absolute left-1/2 top-0 bottom-0 w-px bg-mint-muted/40"></div>
+                      <div class="h-full ${sum < 0 ? 'bg-amber-500' : 'bg-mint-dark'} transition-all" style="width:${count > 0 ? pct : 50}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <p class="text-[11px] text-mint-muted">Źródło i szczegółowa interpretacja wyników: David D. Burns, <em>„Radość życia”</em>, s. 273. Wyniki ujemne wskazują na obszary podatności emocjonalnej.</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div id="dasScoresBox">${renderScoresHtml()}</div>
+
+        <div class="text-xs text-mint-muted bg-mint-soft/50 p-3 rounded-xl border border-mint-border flex flex-wrap gap-x-4 gap-y-1">
+          <span><strong>1</strong> = Zdecydowanie się zgadzam (-2)</span>
+          <span><strong>2</strong> = Raczej się zgadzam (-1)</span>
+          <span><strong>3</strong> = Nie mam zdania (0)</span>
+          <span><strong>4</strong> = Raczej się nie zgadzam (+1)</span>
+          <span><strong>5</strong> = Zdecydowanie się nie zgadzam (+2)</span>
+        </div>
+
+        <div class="space-y-3">
+          ${DAS_QUESTIONS.map((q, idx) => {
+            const current = data.answers[idx];
+            return `
+              <div class="avoid-break p-3.5 rounded-xl border border-mint-border bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs sm:text-sm text-mint-ink flex-1">
+                  <span class="font-bold text-mint-dark mr-1.5">${idx + 1}.</span>${escapeHtml(q)}
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${scaleOpts.map(opt => {
+                    const checked = current === opt.val;
+                    return `
+                      <button type="button" data-das-q="${idx}" data-das-v="${opt.val}" title="${opt.label}"
+                        class="w-9 h-9 rounded-lg text-xs font-bold border transition ${checked ? 'bg-mint-dark text-white border-mint-dark shadow-sm' : 'bg-mint-bg text-mint-ink border-mint-border hover:bg-mint-soft'}">
+                        ${opt.short}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('button[data-das-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.dataset.dasQ);
+          const val = Number(btn.dataset.dasV);
+          data.answers[qIdx] = val;
+          save();
+
+          // Aktualizacja stylów przycisków w danym pytaniu
+          const siblings = container.querySelectorAll(`button[data-das-q="${qIdx}"]`);
+          siblings.forEach(s => {
+            const isSel = Number(s.dataset.dasV) === val;
+            s.className = `w-9 h-9 rounded-lg text-xs font-bold border transition ${isSel ? 'bg-mint-dark text-white border-mint-dark shadow-sm' : 'bg-mint-bg text-mint-ink border-mint-border hover:bg-mint-soft'}`;
+          });
+          container.querySelector('#dasScoresBox').innerHTML = renderScoresHtml();
+        });
+      });
+    }
+
+    // 17. Odróżnianie postępów od perfekcji
+    function renderT17(container, data) {
+      const save = () => saveData('t17', data);
+      const render = () => {
+        container.innerHTML = `
+          <div class="overflow-x-auto rounded-xl border border-mint-border">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-mint-soft/70 border-b border-mint-border text-xs font-semibold text-mint-dark uppercase">
+                  <th class="p-3.5 w-1/2">Za co się krytykuję?</th>
+                  <th class="p-3.5 w-1/2">Co mogę zrobić, aby poprawić sytuację (mały krok)?</th>
+                  <th class="no-print p-3.5 w-10"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-mint-border/70">
+                ${data.rows.map((r, i) => `
+                  <tr class="align-top">
+                    <td class="p-2.5">${renderAutoTextarea(r.critique, 'Obszar samokrytyki…', `data-i="${i}" data-k="critique"`)}</td>
+                    <td class="p-2.5">${renderAutoTextarea(r.action, 'Konkretny, realistyczny krok…', `data-i="${i}" data-k="action"`)}</td>
+                    <td class="no-print p-2.5 pt-3.5 text-center">
+                      ${data.rows.length > 1 ? `<button type="button" data-del="${i}" class="text-mint-muted hover:text-red-600 p-1">✕</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" id="addRowBtn" class="no-print px-4 py-2 text-sm font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj wiersz</button>
+
+          <div class="pt-2">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Dlaczego dążenie do postępów byłoby lepsze niż dążenie do perfekcji?</label>
+            ${renderAutoTextarea(data.whyProgress, 'Twoje przemyślenia…', 'id="t17Why"')}
+          </div>
+        `;
+
+        container.querySelector('#t17Why').addEventListener('input', e => { data.whyProgress = e.target.value; save(); });
+        container.querySelectorAll('textarea[data-i]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data.rows[ta.dataset.i][ta.dataset.k] = ta.value;
+            save();
+          });
+        });
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.rows.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+        container.querySelector('#addRowBtn').addEventListener('click', () => {
+          data.rows.push({ critique: '', action: '' });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+      };
+      render();
+    }
+
+    // 18. Konceptualizacja przypadku (diagram blokowy)
+    function renderT18(container, data) {
+      const save = () => saveData('t18', data);
+      const box = (key, title, ph) => `
+        <div class="avoid-break p-4 rounded-2xl border border-mint-border bg-white shadow-sm space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-mint-dark">${title}</label>
+          ${renderAutoTextarea(data[key], ph, `data-k="${key}"`)}
+        </div>
+      `;
+      const arrow = `<div class="text-center text-mint-accent text-xl leading-none py-0.5">↓</div>`;
+
+      container.innerHTML = `
+        <div class="space-y-1 p-4 sm:p-6 rounded-2xl bg-mint-bg/60 border border-mint-border">
+          ${box('history', 'Historia rozwoju pacjenta', 'Ważne doświadczenia z dzieciństwa i młodości, wydarzenia kształtujące…')}
+          ${arrow}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${box('selfSchema', 'Schemat osobisty (o sobie)', 'np. Jestem bezwartościowy / nieudolny…')}
+            ${box('otherSchema', 'Schemat dotyczący innych / świata', 'np. Inni są krytyczni i odrzucający…')}
+          </div>
+          ${arrow}
+          ${box('assumptions', 'Założenia nieprzystosowawcze', 'Ogólne reguły i postawy życiowe…')}
+          ${arrow}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${box('conditionalBeliefs', 'Przekonania warunkowe', 'Jeśli…, to… (np. Jeśli popełnię błąd, zostanę odrzucony)')}
+            ${box('strategies', 'Strategie kompensacyjne / radzenia sobie', 'np. Nadmierny perfekcjonizm, unikanie wyzwań, zadowalanie innych…')}
+          </div>
+          ${arrow}
+          ${box('autoThoughts', 'Myśli automatyczne (bieżące sytuacje)', 'Konkretne myśli pojawiające się w trudnych chwilach…')}
+        </div>
+      `;
+
+      container.querySelectorAll('textarea[data-k]').forEach(ta => {
+        ta.addEventListener('input', () => {
+          data[ta.dataset.k] = ta.value;
+          save();
+        });
+      });
+    }
+
+    // 19. Podzielony tort (wykres kołowy SVG na żywo)
+    function renderT19(container, data) {
+      const save = () => saveData('t19', data);
+      const palette = ['#1B5E4B', '#2D7D67', '#4B9B84', '#74B7A4', '#9FD0C1', '#647D75', '#90A69F', '#B8C9C3'];
+
+      function buildPieSVG() {
+        const total = data.causes.reduce((s, c) => s + (Number(c.pct) || 0), 0);
+        const r = 90, cx = 110, cy = 110;
+
+        if (total <= 0) {
+          return `<svg viewBox="0 0 220 220" class="w-56 h-56 mx-auto"><circle cx="110" cy="110" r="90" fill="#E6F2EE" stroke="#D5E5DF" stroke-width="2"/><text x="110" y="114" text-anchor="middle" font-size="12" fill="#4B635B">Dodaj wartości %</text></svg>`;
+        }
+
+        let startAngle = -Math.PI / 2;
+        const slices = data.causes.map((c, idx) => {
+          const val = Number(c.pct) || 0;
+          if (val <= 0) return '';
+          const frac = val / total;
+          const color = palette[idx % palette.length];
+
+          if (frac >= 0.999) {
+            return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}" stroke="#FFFFFF" stroke-width="2" />`;
+          }
+
+          const endAngle = startAngle + frac * 2 * Math.PI;
+          const x1 = cx + r * Math.cos(startAngle);
+          const y1 = cy + r * Math.sin(startAngle);
+          const x2 = cx + r * Math.cos(endAngle);
+          const y2 = cy + r * Math.sin(endAngle);
+          const largeArc = frac > 0.5 ? 1 : 0;
+          const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+          startAngle = endAngle;
+          return `<path d="${d}" fill="${color}" stroke="#FFFFFF" stroke-width="2"><title>${escapeHtml(c.name || 'Przyczyna')}: ${val}%</title></path>`;
+        }).join('');
+
+        return `<svg viewBox="0 0 220 220" class="w-56 h-56 mx-auto drop-shadow-sm">${slices}</svg>`;
+      }
+
+      const render = () => {
+        const total = data.causes.reduce((s, c) => s + (Number(c.pct) || 0), 0);
+        const sumOk = total === 100;
+
+        container.innerHTML = `
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Negatywne zdarzenie, którym się przejmuję</label>
+            ${renderAutoTextarea(data.event, 'Opisz zdarzenie…', 'id="t19Event"')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-mint-dark">Wszystkie możliwe przyczyny</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg ${sumOk ? 'bg-mint-soft text-mint-dark' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                  Suma: <span id="t19Sum">${total}</span>%
+                </span>
+              </div>
+
+              <div class="space-y-2.5">
+                ${data.causes.map((c, i) => `
+                  <div class="flex items-center gap-2.5 p-2.5 rounded-xl border border-mint-border bg-white">
+                    <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${palette[i % palette.length]}"></span>
+                    <input type="text" data-c-name="${i}" value="${escapeHtml(c.name)}" placeholder="Nazwa przyczyny…" class="flex-1 px-2.5 py-1.5 text-sm bg-mint-bg/40 border border-mint-border/70 rounded-lg focus:outline-none focus:border-mint-dark" />
+                    <div class="flex items-center gap-1 shrink-0">
+                      <input type="number" min="0" max="100" data-c-pct="${i}" value="${c.pct}" class="w-16 px-2 py-1.5 text-sm text-center font-semibold text-mint-dark bg-white border border-mint-border rounded-lg focus:outline-none focus:border-mint-dark" />
+                      <span class="text-xs text-mint-muted">%</span>
+                    </div>
+                    ${data.causes.length > 1 ? `<button type="button" data-del="${i}" class="no-print text-mint-muted hover:text-red-600 p-1">✕</button>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="no-print flex flex-wrap gap-2 pt-1">
+                <button type="button" id="addCauseBtn" class="px-3.5 py-2 text-xs font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj przyczynę</button>
+                <button type="button" id="normalizeBtn" class="px-3.5 py-2 text-xs font-medium rounded-xl bg-mint-soft text-mint-dark hover:bg-mint-border/60 transition">Dopasuj do 100%</button>
+              </div>
+            </div>
+
+            <div class="avoid-break lg:col-span-5 p-5 rounded-2xl bg-mint-bg/60 border border-mint-border flex flex-col items-center space-y-4">
+              <div id="t19PieBox">${buildPieSVG()}</div>
+              <div id="t19Legend" class="w-full space-y-1.5 text-xs">
+                ${data.causes.map((c, i) => `
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-2 truncate">
+                      <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[i % palette.length]}"></span>
+                      <span class="truncate text-mint-ink">${escapeHtml(c.name || `Przyczyna ${i + 1}`)}</span>
+                    </span>
+                    <span class="font-semibold text-mint-dark shrink-0">${c.pct || 0}%</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.querySelector('#t19Event').addEventListener('input', e => { data.event = e.target.value; save(); });
+
+        const refreshVisuals = () => {
+          const sum = data.causes.reduce((s, c) => s + (Number(c.pct) || 0), 0);
+          container.querySelector('#t19Sum').textContent = sum;
+          container.querySelector('#t19PieBox').innerHTML = buildPieSVG();
+          container.querySelector('#t19Legend').innerHTML = data.causes.map((c, i) => `
+            <div class="flex items-center justify-between gap-2">
+              <span class="flex items-center gap-2 truncate">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[i % palette.length]}"></span>
+                <span class="truncate text-mint-ink">${escapeHtml(c.name || `Przyczyna ${i + 1}`)}</span>
+              </span>
+              <span class="font-semibold text-mint-dark shrink-0">${c.pct || 0}%</span>
+            </div>
+          `).join('');
+        };
+
+        container.querySelectorAll('input[data-c-name]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            data.causes[inp.dataset.cName].name = inp.value;
+            save();
+            refreshVisuals();
+          });
+        });
+
+        container.querySelectorAll('input[data-c-pct]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            data.causes[inp.dataset.cPct].pct = Math.max(0, Math.min(100, Number(inp.value) || 0));
+            save();
+            refreshVisuals();
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.causes.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#addCauseBtn').addEventListener('click', () => {
+          data.causes.push({ name: '', pct: 10 });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+
+        container.querySelector('#normalizeBtn').addEventListener('click', () => {
+          const sum = data.causes.reduce((s, c) => s + (Number(c.pct) || 0), 0);
+          if (sum === 0) {
+            const even = Math.floor(100 / data.causes.length);
+            data.causes.forEach((c, idx) => c.pct = idx === 0 ? 100 - even * (data.causes.length - 1) : even);
+          } else {
+            let acc = 0;
+            data.causes.forEach((c, idx) => {
+              if (idx === data.causes.length - 1) {
+                c.pct = Math.max(0, 100 - acc);
+              } else {
+                const v = Math.round(((Number(c.pct) || 0) / sum) * 100);
+                c.pct = v;
+                acc += v;
+              }
+            });
+          }
+          save();
+          render();
+          initAutoGrow(container);
+        });
+      };
+      render();
+    }
+
+    // 20. Widok z balkonu
+    function renderT20(container, data) {
+      const save = () => saveData('t20', data);
+      const render = () => {
+        container.innerHTML = `
+          <div class="overflow-x-auto rounded-xl border border-mint-border">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-mint-soft/70 border-b border-mint-border text-xs font-semibold text-mint-dark uppercase">
+                  <th class="p-3.5 w-1/3">Jak obecnie widzę sytuację (negatywne myśli, uczucia)</th>
+                  <th class="p-3.5 w-1/3">Co mogę ujrzeć z balkonu?</th>
+                  <th class="p-3.5 w-1/3">Zalety widoku z balkonu</th>
+                  <th class="no-print p-3.5 w-10"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-mint-border/70">
+                ${data.rows.map((r, i) => `
+                  <tr class="align-top">
+                    <td class="p-2.5">${renderAutoTextarea(r.current, 'Bieżąca perspektywa…', `data-i="${i}" data-k="current"`)}</td>
+                    <td class="p-2.5">${renderAutoTextarea(r.balcony, 'Obiektywny obraz z dystansu…', `data-i="${i}" data-k="balcony"`)}</td>
+                    <td class="p-2.5">${renderAutoTextarea(r.benefits, 'Co zyskuję dzięki temu spojrzeniu?', `data-i="${i}" data-k="benefits"`)}</td>
+                    <td class="no-print p-2.5 pt-3.5 text-center">
+                      ${data.rows.length > 1 ? `<button type="button" data-del="${i}" class="text-mint-muted hover:text-red-600 p-1">✕</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" id="addRowBtn" class="no-print px-4 py-2 text-sm font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj sytuację</button>
+        `;
+
+        container.querySelectorAll('textarea[data-i]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data.rows[ta.dataset.i][ta.dataset.k] = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.rows.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#addRowBtn').addEventListener('click', () => {
+          data.rows.push({ current: '', balcony: '', benefits: '' });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+      };
+      render();
+    }
+
+    // 21. Myśli automatyczne podczas napadu paniki
+    function renderT21(container, data) {
+      const save = () => saveData('t21', data);
+      const render = () => {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1">Imię i nazwisko</label>
+              <input type="text" id="t21Name" value="${escapeHtml(data.name)}" placeholder="Wpisz imię i nazwisko…" class="w-full px-3.5 py-2 text-sm bg-white border border-mint-border rounded-xl focus:outline-none focus:border-mint-dark" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1">Data</label>
+              <input type="date" id="t21Date" value="${escapeHtml(data.date)}" class="w-full px-3.5 py-2 text-sm bg-white border border-mint-border rounded-xl focus:outline-none focus:border-mint-dark" />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-mint-dark">Zaznacz 3 najczęstsze myśli (rangi 1, 2, 3)</span>
+              <span class="text-xs font-semibold text-mint-accent">Wybrano: ${data.ranked.length} / 3</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${PANIC_THOUGHTS.map((text, idx) => {
+                const rankIdx = data.ranked.indexOf(idx);
+                const rank = rankIdx >= 0 ? rankIdx + 1 : null;
+                return `
+                  <button type="button" data-panic="${idx}" class="p-3 rounded-xl border text-left text-sm transition flex items-center gap-3 ${rank ? 'bg-mint-soft border-mint-dark font-semibold text-mint-ink shadow-sm' : 'bg-white border-mint-border text-mint-ink hover:bg-mint-bg'}">
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 border ${rank ? 'bg-mint-dark text-white border-mint-dark' : 'bg-mint-bg text-mint-muted border-mint-border'}">
+                      ${rank || ''}
+                    </span>
+                    <span>${escapeHtml(text)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1.5">Inne katastroficzne myśli</label>
+            ${renderAutoTextarea(data.otherThoughts, 'Wpisz inne myśli pojawiające się podczas napadu paniki…', 'id="t21Other"')}
+          </div>
+        `;
+
+        container.querySelector('#t21Name').addEventListener('input', e => { data.name = e.target.value; save(); });
+        container.querySelector('#t21Date').addEventListener('input', e => { data.date = e.target.value; save(); });
+        container.querySelector('#t21Other').addEventListener('input', e => { data.otherThoughts = e.target.value; save(); });
+
+        container.querySelectorAll('button[data-panic]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.panic);
+            const pos = data.ranked.indexOf(idx);
+            if (pos >= 0) {
+              data.ranked.splice(pos, 1);
+            } else if (data.ranked.length < 3) {
+              data.ranked.push(idx);
+            } else {
+              showToast('Możesz wybrać maksymalnie 3 myśli. Kliknij wybraną, aby ją odznaczyć.');
+              return;
+            }
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+      };
+      render();
+    }
+
+    // 22. Tabela napadów paniki
+    function renderT22(container, data) {
+      const save = () => saveData('t22', data);
+      const render = () => {
+        container.innerHTML = `
+          <div class="max-w-sm">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-mint-dark mb-1">Pacjent</label>
+            <input type="text" id="t22Patient" value="${escapeHtml(data.patient)}" placeholder="Imię i nazwisko…" class="w-full px-3.5 py-2 text-sm bg-white border border-mint-border rounded-xl focus:outline-none focus:border-mint-dark" />
+          </div>
+
+          <div class="space-y-4">
+            ${data.rows.map((r, i) => `
+              <div class="avoid-break p-4 rounded-2xl border border-mint-border bg-mint-bg/30 space-y-4">
+                <div class="flex items-center justify-between border-b border-mint-border/70 pb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-mint-dark">Zapis napadu paniki #${i + 1}</span>
+                  ${data.rows.length > 1 ? `<button type="button" data-del="${i}" class="no-print text-xs text-mint-muted hover:text-red-600">Usuń wpis</button>` : ''}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-mint-dark mb-1">Data / czas / sytuacja</label>
+                    ${renderAutoTextarea(r.datetime, 'Kiedy i gdzie to się stało?', `data-i="${i}" data-k="datetime"`)}
+                  </div>
+                  <div class="space-y-3">
+                    <div>
+                      <div class="text-xs font-semibold text-mint-dark mb-1">Poziom lęku PRZED sytuacją (0–100%)</div>
+                      ${renderSliderWithPrint(r.anxietyBefore, `data-sl="${i}" data-k="anxietyBefore"`, '%')}
+                    </div>
+                    <div>
+                      <div class="text-xs font-semibold text-mint-dark mb-1">Ocena lęku PODCZAS sytuacji (0–100%)</div>
+                      ${renderSliderWithPrint(r.anxietyDuring, `data-sl="${i}" data-k="anxietyDuring"`, '%')}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-mint-dark mb-1">Lękowe wyobrażenia / myśli i wiara (0–100%)</label>
+                    ${renderAutoTextarea(r.thoughts, 'Myśli automatyczne i stopień wiary…', `data-i="${i}" data-k="thoughts"`)}
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-mint-dark mb-1">Doznania fizyczne i psychiczne</label>
+                    ${renderAutoTextarea(r.physical, 'np. zawroty głowy, kołatanie serca…', `data-i="${i}" data-k="physical"`)}
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-mint-dark mb-1">Odpowiedź na myśli i podjęte działania</label>
+                    ${renderAutoTextarea(r.response, 'Co sobie odpowiedział(a)m? Co zrobiłem/am?', `data-i="${i}" data-k="response"`)}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <button type="button" id="addRowBtn" class="no-print px-4 py-2 text-sm font-medium rounded-xl border border-dashed border-mint-accent text-mint-dark hover:bg-mint-soft transition">+ Dodaj kolejny zapis napadu</button>
+        `;
+
+        container.querySelector('#t22Patient').addEventListener('input', e => { data.patient = e.target.value; save(); });
+
+        container.querySelectorAll('textarea[data-i]').forEach(ta => {
+          ta.addEventListener('input', () => {
+            data.rows[ta.dataset.i][ta.dataset.k] = ta.value;
+            save();
+          });
+        });
+
+        container.querySelectorAll('input[data-sl]').forEach(sl => {
+          sl.addEventListener('input', () => {
+            const val = Number(sl.value);
+            data.rows[sl.dataset.sl][sl.dataset.k] = val;
+            sl.nextElementSibling.textContent = `${val}%`;
+            const bar = sl.parentElement.nextElementSibling?.querySelector('.bg-mint-dark');
+            if (bar) bar.style.width = `${val}%`;
+            save();
+          });
+        });
+
+        container.querySelectorAll('button[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            data.rows.splice(Number(btn.dataset.del), 1);
+            save();
+            render();
+            initAutoGrow(container);
+          });
+        });
+
+        container.querySelector('#addRowBtn').addEventListener('click', () => {
+          data.rows.push({ datetime: '', anxietyBefore: 50, thoughts: '', physical: '', anxietyDuring: 50, response: '' });
+          save();
+          render();
+          initAutoGrow(container);
+        });
+      };
+      render();
+    }
+
+    // =========================================================================
+    // OBSŁUGA ZDARZEŃ GLOBALNYCH (SIDEBAR, DRUK, CZYSZCZENIE, WYSZUKIWARKA)
+    // =========================================================================
+
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+
+    function openMobileSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    document.getElementById('openSidebarBtn').addEventListener('click', openMobileSidebar);
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+    backdrop.addEventListener('click', closeMobileSidebar);
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderSidebar();
+    });
+
+    document.getElementById('toggleDescBtn').addEventListener('click', () => {
+      showDescription = !showDescription;
+      document.getElementById('sheetDescriptionBox').classList.toggle('hidden', !showDescription);
+      document.getElementById('toggleDescLabel').textContent = showDescription ? 'Ukryj opis' : 'Pokaż opis';
+    });
+
+    // Drukowanie / Zapis jako PDF
+    function triggerPrint() {
+      initAutoGrow(document.getElementById('sheetContent'));
+      window.print();
+    }
+    document.getElementById('printSheetBtn').addEventListener('click', triggerPrint);
+    document.getElementById('mobilePrintBtn').addEventListener('click', triggerPrint);
+
+    // Modal czyszczenia arkusza
+    const confirmModal = document.getElementById('confirmModal');
+    document.getElementById('clearSheetBtn').addEventListener('click', () => {
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    });
+    document.getElementById('cancelClearBtn').addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    });
+    document.getElementById('confirmClearBtn').addEventListener('click', () => {
+      localStorage.removeItem(getStorageKey(activeTechId));
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+      renderSidebar();
+      renderActiveSheet();
+      showToast('Arkusz został wyczyszczony.');
+    });
+
+    // Inicjalizacja aplikacji
+    renderSidebar();
+    renderActiveSheet();
+  </script>
+</body>
+</html>
